@@ -1,0 +1,68 @@
+{/* ─── LEVEL 0 & 1: BPD, KADES, & SEKDES ─── */}
+<div className="relative flex flex-col items-center w-full max-w-[650px]">
+  
+  {/* ROW LEVEL 0: BPD (Kiri) dan Kades (Kanan) Tanpa Garis Horizontal di Tengah */}
+  <div className="flex justify-between items-center w-full relative">
+    
+    {/* Kartu BPD (Kiri) */}
+    <div className="relative flex flex-col items-center">
+      <OfficialCard
+        official={OFFICIALS.find((o) => o.id === "bpd") || OFFICIALS[0]}
+        size="lg"
+        onClick={() => setModal(OFFICIALS.find((o) => o.id === "bpd") || null)}
+      />
+    </div>
+
+    {/* Kartu Kepala Desa (Kanan) */}
+    <div className="relative flex flex-col items-center">
+      <OfficialCard
+        official={OFFICIALS.find((o) => o.id === "kades") || OFFICIALS[1]}
+        size="lg"
+        onClick={() => setModal(OFFICIALS.find((o) => o.id === "kades") || null)}
+      />
+    </div>
+  </div>
+
+  {/* ─── GARIS PERCABANGAN DARI BPD & KADES MENUJU SEKDES ─── */}
+  <div className="w-full relative h-10">
+    {/* 1. Garis vertikal turun dari bawah BPD */}
+    <div className="absolute top-0 left-[105px] w-0.5 h-5 bg-[#E8AA3D]/40"></div>
+    
+    {/* 2. Garis vertikal turun dari bawah Kades */}
+    <div className="absolute top-0 right-[105px] w-0.5 h-5 bg-[#E8AA3D]/40"></div>
+
+    {/* 3. Garis horizontal menyambungkan ujung bawah kedua garis BPD & Kades */}
+    <div className="absolute top-5 left-[105px] right-[105px] h-0.5 bg-[#E8AA3D]/40"></div>
+
+    {/* 4. Garis vertikal dari tengah garis horizontal menuju Sekdes */}
+    <div className="absolute top-5 left-1/2 -translate-x-1/2 w-0.5 h-5 bg-[#E8AA3D]/40"></div>
+  </div>
+
+  {/* ROW LEVEL 1: Sekretaris Desa (Tepat di Tengah BPD & Kades) */}
+  <div className="relative flex flex-col items-center w-full">
+    {OFFICIALS.filter((o) => o.level === 1).map((o) => (
+      <div key={o.id} className="flex flex-col items-center relative z-10">
+        <button
+          onClick={() => setModal(o)}
+          className="rounded-xl px-5 py-3 text-center text-sm transition-all hover:scale-105 z-10"
+          style={{
+            backgroundColor: "rgba(250,246,236,0.1)",
+            border: "1px solid rgba(232,170,61,0.25)",
+            minWidth: "180px",
+          }}
+        >
+          <div className="text-xs mb-1" style={{ color: "#E8AA3D" }}>
+            {o.role}
+          </div>
+          <div className="text-xs opacity-60" style={{ color: "#FAF6EC" }}>
+            {o.name}
+          </div>
+        </button>
+
+        {/* Garis vertikal dari Sekdes turun menuju Level 2 (Kaur & Kasi) */}
+        <div className="w-0.5 h-8 bg-[#E8AA3D]/40"></div>
+      </div>
+    ))}
+  </div>
+
+</div>

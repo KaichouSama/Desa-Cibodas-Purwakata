@@ -30,6 +30,8 @@ import {
   FileText,
   Search,
   ExternalLink,
+  Sparkles,
+  User,
 } from "lucide-react";
 
 import { MapContainer, TileLayer, Marker, Popup, GeoJSON, LayersControl, ZoomControl, useMap } from 'react-leaflet';
@@ -206,6 +208,7 @@ const NAV = [
   { label: "Profil Desa", href: "#profil" },
   { label: "Data & Statistik", href: "#statistik" },
   { label: "Pemerintahan", href: "#pemerintahan" },
+  { label: "Tim KKN", href: "#timkkn" }, // 👈 DI SINI
   { label: "Wisata", href: "#wisata" },
   { label: "UMKM", href: "#umkm" },
   { label: "Berita", href: "#berita" },
@@ -1520,25 +1523,25 @@ interface Official {
 }
 
 const OFFICIALS: Official[] = [
-  { id: "bpd", name: "Nanang", role: "Ketua BPD", level: 0, photo: "/images/perangkat/bpd.png", phone: "0812-3456-7890" },
-  { id: "kades", name: "Cep Supriatna", role: "Kepala Desa", level: 0, photo: "/images/perangkat/kades.png", phone: "0812-3456-7890" },
-  { id: "sekdes", name: "Gian Rizky Ramadhan", role: "Sekretaris Desa", level: 1, photo: "/images/perangkat/sekdes.png", phone: "0812-3456-7890" },
-  { id: "kaur-umum", name: "Netty Nuraidah", role: "Kaur Tata Usaha dan Umum", level: 2, photo: "/images/perangkat/kaur-umum.png", phone: "0812-3456-7890" },
-  { id: "kaur-keuangan", name: "Muhamad Firmansah", role: "Kaur Keuangan", level: 2, photo: "/images/perangkat/kaur-keuangan.png", phone: "0812-3456-7890" },
-  { id: "kaur-perencanaan", name: "Siti Fatimah", role: "Kaur Perencanaan", level: 2, photo: "/images/perangkat/kaur-perencanaan.png", phone: "0812-3456-7890" },
-  { id: "kasi-pemerintahan", name: "Ina Sukma Rinika", role: "Kasi Pemerintahan", level: 2, photo: "/images/perangkat/kasi-pemerintahan.png", phone: "0812-3456-7890" },
-  { id: "kasi-kesejahteraan", name: "Maman Lukmanul Hakim", role: "Kasi Kesejahteraan", level: 2, photo: "/images/perangkat/kasi-kesejahteraan.png", phone: "0812-3456-7890" },
-  { id: "kasi-pelayanan", name: "Isri Damayanti", role: "Kasi Pelayanan", level: 2, photo: "/images/perangkat/kasi-pelayanan.png", phone: "0812-3456-7890" },
+  { id: "bpd", name: "Nanang", role: "Ketua BPD", level: 0, photo: "/images/perangkat/bpd.png" },
+  { id: "kades", name: "Cep Supriatna", role: "Kepala Desa", level: 0, photo: "/images/perangkat/kades.png" },
+  { id: "sekdes", name: "Gian Rizky Ramadhan", role: "Sekretaris Desa", level: 1, photo: "/images/perangkat/sekdes.png" },
+  { id: "kaur-umum", name: "Netty Nuraidah", role: "Kaur Tata Usaha dan Umum", level: 2, photo: "/images/perangkat/kaur-umum.png" },
+  { id: "kaur-keuangan", name: "Muhamad Firmansah", role: "Kaur Keuangan", level: 2, photo: "/images/perangkat/kaur-keuangan.png" },
+  { id: "kaur-perencanaan", name: "Siti Fatimah", role: "Kaur Perencanaan", level: 2, photo: "/images/perangkat/kaur-perencanaan.png" },
+  { id: "kasi-pemerintahan", name: "Ina Sukma Rinika", role: "Kasi Pemerintahan", level: 2, photo: "/images/perangkat/kasi-pemerintahan.png" },
+  { id: "kasi-kesejahteraan", name: "Maman Lukmanul Hakim", role: "Kasi Kesejahteraan", level: 2, photo: "/images/perangkat/kasi-kesejahteraan.png" },
+  { id: "kasi-pelayanan", name: "Isri Damayanti", role: "Kasi Pelayanan", level: 2, photo: "/images/perangkat/kasi-pelayanan.png" },
 
   // LEVEL 3: KEPALA DUSUN
-  { id: "kadus1", name: "Triyana", role: "Kepala Dusun 01", level: 3, photo: "/images/perangkat/dusun_1.png", phone: "0812-3456-7890" },
-  { id: "kadus2", name: "Maman", role: "Kepala Dusun 02", level: 3, photo: "/images/perangkat/dusun_02.png", phone: "0812-3456-7890" },
+  { id: "kadus1", name: "Triyana", role: "Kepala Dusun 01", level: 3, photo: "/images/perangkat/dusun_1.png" },
+  { id: "kadus2", name: "Maman", role: "Kepala Dusun 02", level: 3, photo: "/images/perangkat/dusun_02.png" },
 
   // LEVEL 4: KETUA RW (Baru dimasukkan)
-  { id: "rw1", name: "Asep Mulya", role: "Ketua RW 01", level: 4, note: "dusun1", photo: "/images/perangkat/rw1.png", phone: "0812-3456-7890" },
-  { id: "rw2", name: "Ujen", role: "Ketua RW 02", level: 4, note: "dusun1", photo: "/images/perangkat/rw2.png", phone: "0812-3456-7890" },
-  { id: "rw3", name: "Iwan", role: "Ketua RW 03", level: 4, note: "dusun2", photo: "/images/perangkat/rw3.png", phone: "0812-3456-7890" },
-  { id: "rw4", name: "Adang", role: "Ketua RW 04", level: 4, note: "dusun2", photo: "/images/perangkat/rw4.png", phone: "0812-3456-7890" },
+  { id: "rw1", name: "Asep Mulya", role: "Ketua RW 01", level: 4, note: "dusun1", photo: "/images/perangkat/rw1.png" },
+  { id: "rw2", name: "Ujen", role: "Ketua RW 02", level: 4, note: "dusun1", photo: "/images/perangkat/rw2.png" },
+  { id: "rw3", name: "Iwan", role: "Ketua RW 03", level: 4, note: "dusun2", photo: "/images/perangkat/rw3.png" },
+  { id: "rw4", name: "Adang", role: "Ketua RW 04", level: 4, note: "dusun2", photo: "/images/perangkat/rw4.png" },
 ];
 
 function OfficialCard({
@@ -1698,24 +1701,22 @@ function Pemerintahan() {
                 </div>
               </div>
 
-              {/* ─── GARIS PENGHUBUNG SIKU: Dari Bawah Kades ke Atas Sekdes ─── */}
+              {/* ─── GARIS VERTIKAL LURUS: Dari Bawah Kades ke Atas Sekdes ─── */}
               <div className="relative w-full h-8">
-                {/* 1. Garis Vertikal Turun dari Bawah Kades */}
-                <div className="absolute top-0 right-[calc(50%-132px)] w-0.5 h-4 bg-[#E8AA3D]/40"></div>
-
-                {/* 2. Garis Horizontal Mendatar dari Posisi Kades ke Tengah (Sekdes) */}
-                <div className="absolute top-4 left-1/2 right-[calc(50%-132px)] h-0.5 bg-[#E8AA3D]/40"></div>
-
-                {/* 3. Garis Vertikal Pendek Masuk ke Atas Sekdes (di Tengah) */}
-                <div className="absolute top-4 left-1/2 -translate-x-1/2 w-0.5 h-4 bg-[#E8AA3D]/40"></div>
+                {/* Garis Lurus Vertikal tepat di sumbu Kades (geser kanan setara setengah lebar BPD + gap) */}
+                <div className="absolute top-0 right-[calc(50%-132px)] w-0.5 h-full bg-[#E8AA3D]/40"></div>
               </div>
             </div>
 
-            {/* Level 1: Sekretaris Desa */}
+            {/* Level 1: Sekretaris Desa (Posisi diselaraskan tepat di bawah Kades) */}
             <div className="relative flex flex-col items-center w-full">
-              <div className="flex justify-center gap-4 w-full">
+              <div className="flex justify-center gap-4 w-full relative">
                 {OFFICIALS.filter((o) => o.level === 1).map((o) => (
-                  <div key={o.id} className="flex flex-col items-center relative">
+                  <div
+                    key={o.id}
+                    className="flex flex-col items-center relative"
+                    style={{ transform: "translateX(132px)" }} /* Menyejajarkan posisi dengan Kades */
+                  >
                     <button
                       onClick={() => setModal(o)}
                       className="rounded-xl px-5 py-3 text-center text-sm transition-all hover:scale-105 z-10"
@@ -1732,6 +1733,8 @@ function Pemerintahan() {
                         {o.name}
                       </div>
                     </button>
+
+                    {/* Garis Vertikal dari Sekdes Turun ke Level KAUR/KASI */}
                     <div className="w-0.5 h-8 bg-[#E8AA3D]/40"></div>
                   </div>
                 ))}
@@ -2139,6 +2142,525 @@ function Pemerintahan() {
   );
 }
 
+
+// ─── TIM KKN ─────────────────────────────────────────────────────────────────
+
+// ─── INTERFACE & DATA TIM KKN ────────────────────────────────────────────────
+interface KKNMember {
+  id: string;
+  nama: string;
+  jabatan: string;
+  fakultas: string;
+  prodi: string;
+  foto?: string;
+}
+
+const KKN_TEAM: KKNMember[] = [
+  {
+    id: "1",
+    nama: "Albarqi Surosentono",
+    jabatan: "Ketua",
+    fakultas: "Agama Islam",
+    prodi: "Pendidikan Agama Islam",
+    foto: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400",
+  },
+  {
+    id: "2",
+    nama: "Elyona Ganis Azka",
+    jabatan: "Sekretaris 1",
+    fakultas: "Ilmu Kesehatan",
+    prodi: "Farmasi",
+    foto: "",
+  },
+  {
+    id: "3",
+    nama: "Nania Azzahra",
+    jabatan: "Sekretaris 2",
+    fakultas: "Ilmu Komputer",
+    prodi: "Informatika",
+    foto: "",
+  },
+  {
+    id: "4",
+    nama: "Nasywa Nur Assifa",
+    jabatan: "Bendahara",
+    fakultas: "Ekonomi dan Bisnis",
+    prodi: "Akuntansi",
+    foto: "",
+  },
+  {
+    id: "5",
+    nama: "Muhammad Faisal Al-Ghifari",
+    jabatan: "Divisi Acara",
+    fakultas: "Ekonomi dan Bisnis",
+    prodi: "Manajemen",
+    foto: "",
+  },
+  {
+    id: "6",
+    nama: "Muhammad Thoriq Syah Gumay",
+    jabatan: "Divisi Acara",
+    fakultas: "Teknik",
+    prodi: "Teknik Elektro",
+    foto: "",
+  },
+  {
+    id: "7",
+    nama: "Vina Virnalia",
+    jabatan: "Divisi Acara",
+    fakultas: "Teknik",
+    prodi: "Teknik Industri",
+    foto: "",
+  },
+  {
+    id: "8",
+    nama: "Kayla Agianisa Halim",
+    jabatan: "Divisi Humas",
+    fakultas: "Agama Islam",
+    prodi: "Manajemen Pendidikan Islam",
+    foto: "",
+  },
+  {
+    id: "9",
+    nama: "Rosiana Gita Safitri",
+    jabatan: "Divisi Humas",
+    fakultas: "Ilmu Sosial dan Politik",
+    prodi: "Ilmu Pemerintahan",
+    foto: "",
+  },
+  {
+    id: "10",
+    nama: "Khairunnisa Lubis",
+    jabatan: "Divisi Logistik & Konsumsi",
+    fakultas: "Ekonomi dan Bisnis",
+    prodi: "Manajemen",
+    foto: "",
+  },
+  {
+    id: "11",
+    nama: "Yogi Dwi Saputra",
+    jabatan: "Divisi Logistik & Konsumsi",
+    fakultas: "Teknik",
+    prodi: "Teknik Industri",
+    foto: "",
+  },
+  {
+    id: "12",
+    nama: "Mukendi",
+    jabatan: "Divisi PDD",
+    fakultas: "Ilmu Sosial dan Politik",
+    prodi: "Ilmu Komunikasi",
+    foto: "",
+  },
+  {
+    id: "13",
+    nama: "Sulthan Fauzan Fachkri",
+    jabatan: "Divisi PDD",
+    fakultas: "Ilmu Komputer",
+    prodi: "Informatika",
+    foto: "",
+  },
+];
+
+// Helper Style Jabatan secara Otomatis
+function getJabatanStyle(jabatan: string) {
+  const lower = jabatan.toLowerCase();
+  if (lower.includes("ketua")) return { bg: "#702360", text: "#FFFFFF", border: "#972d80" };
+  if (lower.includes("sekretaris")) return { bg: "#B5652E", text: "#FFFFFF", border: "#D87938" };
+  if (lower.includes("bendahara")) return { bg: "#2E6B4F", text: "#FFFFFF", border: "#3E7A56" };
+  if (lower.includes("acara")) return { bg: "#3B6978", text: "#FFFFFF", border: "#4F84A8" };
+  if (lower.includes("humas")) return { bg: "#8C5027", text: "#FFFFFF", border: "#A05C28" };
+
+  return { bg: "#1F4D36", text: "#FAF6EC", border: "rgba(31,77,54,0.3)" };
+}
+
+function getInitials(nama: string) {
+  return nama
+    .split(" ")
+    .filter((w) => w.length > 0)
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join("")
+    .toUpperCase();
+}
+
+const AVATAR_PALETTES = [
+  "#1F4D36", "#3E7A56", "#B5652E", "#4F84A8", "#7A5230",
+  "#2E6B4F", "#A05C28", "#1A3D5C", "#2D5E40",
+];
+
+// ─── KOMPONEN UTAMA ──────────────────────────────────────────────────────────
+
+export function ProfilTimKKN() {
+  const [active, setActive] = useState<KKNMember | null>(null);
+  const [selectedFilter, setSelectedFilter] = useState<string>("Semua");
+
+  // GANTI LINK FOTO DI BAWAH INI DENGAN FOTO BARENG-BAREG KAMU
+  const FOTO_BERSAMA_URL = "/images/tim/tim.jpeg";
+
+  const filterOptions = ["Semua", "BPH", "Divisi Acara", "Divisi Humas", "Divisi Logistik & Konsumsi", "Divisi PDD"];
+
+  const filteredTeam = KKN_TEAM.filter((member) => {
+    if (selectedFilter === "Semua") return true;
+    if (selectedFilter === "BPH") {
+      const j = member.jabatan.toLowerCase();
+      return j.includes("ketua") || j.includes("sekretaris") || j.includes("bendahara");
+    }
+    return member.jabatan.toLowerCase().includes(selectedFilter.toLowerCase().replace("divisi ", ""));
+  });
+
+  return (
+    <section
+      id="timkkn"
+      className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 transition-colors duration-300"
+      style={{ backgroundColor: "#F0EBE0" }}
+    >
+      <div className="max-w-7xl mx-auto">
+        {/* Title Header */}
+        <Reveal>
+          <SectionTitle
+            badge="Tim KKN 2026"
+            title="Profil Tim KKN Desa Cibodas"
+            subtitle="Mahasiswa Kuliah Kerja Nyata yang berdedikasi membangun bersama masyarakat Desa Cibodas."
+          />
+        </Reveal>
+
+{/* ─── BANNER FOTO BERSAMA (FOTBAR) TIM ─── */}
+<Reveal delay={0.05}>
+  <div className="mb-14 relative group">
+    <div
+      className="relative w-full h-[300px] sm:h-[420px] md:h-[520px] rounded-3xl overflow-hidden shadow-2xl border-4 flex items-center justify-center bg-black/90"
+      style={{ borderColor: "#FAF6EC" }}
+    >
+      {/* 1. Background Blur (Mengisi Ruang Kosong Secara Elegan) */}
+      <img
+        src={FOTO_BERSAMA_URL}
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full object-cover blur-2xl opacity-40 scale-110 select-none pointer-events-none"
+      />
+
+      {/* 2. Foto Utama Full / Penuh (Tidak Terpotong) */}
+      <img
+        src={FOTO_BERSAMA_URL}
+        alt="Foto Bersama Tim KKN Desa Cibodas"
+        className="relative z-10 max-w-full max-h-full object-contain group-hover:scale-[1.02] transition-transform duration-500 ease-out"
+      />
+
+      {/* 3. Gradient Overlay untuk keterbacaan Teks */}
+      <div className="absolute inset-0 z-20 bg-gradient-to-t from-black/85 via-transparent to-black/30 pointer-events-none" />
+
+      {/* 4. Badge Tag (Atas) */}
+      <div className="absolute top-3 left-3 sm:top-5 sm:left-5 z-30 flex gap-2">
+        <span
+          className="inline-flex items-center gap-1.5 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold backdrop-blur-md shadow-md"
+          style={{ backgroundColor: "rgba(250, 246, 236, 0.92)", color: "#1F4D36" }}
+        >
+          <Users size={14} /> Keakraban KKN
+        </span>
+        <span
+          className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold backdrop-blur-md shadow-md text-white"
+          style={{ backgroundColor: "rgba(31, 77, 54, 0.8)" }}
+        >
+          <MapPin size={14} /> Desa Cibodas
+        </span>
+      </div>
+
+      {/* 5. Caption & Stat Badges (Bawah) */}
+      <div className="absolute bottom-0 inset-x-0 p-4 sm:p-6 md:p-8 z-30 text-white flex flex-col md:flex-row md:items-end justify-between gap-3 md:gap-4 pointer-events-none">
+        <div className="max-w-xl">
+          <p className="text-[11px] sm:text-xs font-semibold text-[#E2D8C3] uppercase tracking-widest mb-0.5 sm:mb-1 flex items-center gap-1.5">
+            <Heart size={13} className="text-rose-400 fill-rose-400" /> Satu Pengabdian, Seribu Kenangan
+          </p>
+          <h3 className="text-lg sm:text-2xl md:text-3xl font-bold leading-tight drop-shadow-md" style={{ fontFamily: "'Fraunces', serif" }}>
+            Kebersamaan Tim KKN Desa Cibodas
+          </h3>
+        </div>
+
+        {/* Stat Badges */}
+        <div className="flex items-center gap-2.5 shrink-0 self-start md:self-auto">
+          <div className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl sm:rounded-2xl bg-black/40 backdrop-blur-md border border-white/20 text-center">
+            <p className="text-sm sm:text-lg font-bold leading-none">13</p>
+            <p className="text-[9px] sm:text-[10px] text-gray-200 mt-0.5 sm:mt-1 uppercase tracking-wider">Anggota</p>
+          </div>
+          <div className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl sm:rounded-2xl bg-black/40 backdrop-blur-md border border-white/20 text-center">
+            <p className="text-sm sm:text-lg font-bold leading-none">5</p>
+            <p className="text-[9px] sm:text-[10px] text-gray-200 mt-0.5 sm:mt-1 uppercase tracking-wider">Divisi</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</Reveal>
+
+        {/* Filter Navigation */}
+        <Reveal delay={0.08}>
+          <div className="flex items-center gap-2 overflow-x-auto pb-4 pt-2 mb-8 no-scrollbar justify-start md:justify-center">
+            {filterOptions.map((filter) => {
+              const isSelected = selectedFilter === filter;
+              return (
+                <button
+                  key={filter}
+                  onClick={() => setSelectedFilter(filter)}
+                  className="shrink-0 px-4 py-2 rounded-full text-xs md:text-sm font-semibold transition-all duration-200"
+                  style={{
+                    backgroundColor: isSelected ? "#1F4D36" : "rgba(31,77,54,0.08)",
+                    color: isSelected ? "#FAF6EC" : "#1F4D36",
+                    boxShadow: isSelected ? "0 4px 14px rgba(31,77,54,0.25)" : "none",
+                  }}
+                >
+                  {filter}
+                </button>
+              );
+            })}
+          </div>
+        </Reveal>
+
+        {/* Member Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          {filteredTeam.map((member, i) => {
+            const avatarColor = AVATAR_PALETTES[i % AVATAR_PALETTES.length];
+            const jabStyle = getJabatanStyle(member.jabatan);
+
+            return (
+              <Reveal key={member.id} delay={i * 0.04}>
+                <button
+                  onClick={() => setActive(member)}
+                  className="w-full text-left rounded-2xl overflow-hidden group transition-all duration-300 hover:-translate-y-1.5 focus:outline-none focus:ring-2 focus:ring-[#1F4D36]/40 flex flex-col h-full"
+                  style={{
+                    backgroundColor: "#FFFFFF",
+                    boxShadow: "0 4px 20px rgba(31,77,54,0.06)",
+                    border: "1px solid rgba(31,77,54,0.08)",
+                  }}
+                >
+                  {/* Header Banner */}
+                  <div
+                    className="h-24 w-full relative overflow-hidden shrink-0"
+                    style={{
+                      background: `linear-gradient(135deg, ${avatarColor} 0%, ${avatarColor}dd 100%)`,
+                    }}
+                  >
+                    <div
+                      className="absolute inset-0 opacity-15"
+                      style={{
+                        backgroundImage: "radial-gradient(circle at 50% 50%, #fff 1px, transparent 1px)",
+                        backgroundSize: "16px 16px",
+                      }}
+                    />
+
+                    {/* Jabatan Badge */}
+                    <div className="absolute top-3 right-3 z-10">
+                      <span
+                        className="px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wide shadow-sm backdrop-blur-md"
+                        style={{
+                          backgroundColor: jabStyle.bg,
+                          color: jabStyle.text,
+                          border: `1px solid ${jabStyle.border}`,
+                        }}
+                      >
+                        {member.jabatan}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Body Info & Avatar / Foto */}
+                  <div className="px-5 pb-5 pt-0 relative flex-1 flex flex-col">
+                    <div className="-mt-10 mb-3 flex items-end justify-between">
+                      {/* KOMPONEN FOTO / AVATAR */}
+                      {member.foto ? (
+                        <div className="w-20 h-20 rounded-2xl overflow-hidden border-4 border-white shadow-md shrink-0 bg-gray-100 group-hover:scale-105 transition-transform duration-300">
+                          <img
+                            src={member.foto}
+                            alt={member.nama}
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                      ) : (
+                        <div
+                          className="w-20 h-20 rounded-2xl flex items-center justify-center text-xl font-bold shadow-md transition-transform duration-300 group-hover:scale-105"
+                          style={{
+                            backgroundColor: avatarColor,
+                            border: "4px solid #FFFFFF",
+                            color: "#FFFFFF",
+                            fontFamily: "'Fraunces', serif",
+                          }}
+                        >
+                          {getInitials(member.nama)}
+                        </div>
+                      )}
+
+                      <span className="text-[11px] font-medium text-[#1F4D36]/60 group-hover:text-[#1F4D36] transition-colors pb-1">
+                        Detail &rarr;
+                      </span>
+                    </div>
+
+                    {/* Nama Member */}
+                    <h3
+                      className="font-bold text-base mb-3 leading-snug line-clamp-1 group-hover:text-[#1F4D36] transition-colors"
+                      style={{ fontFamily: "'Fraunces', serif", color: "#1F4D36" }}
+                    >
+                      {member.nama}
+                    </h3>
+
+                    <hr className="mb-3 border-gray-100" />
+
+                    {/* Detail Kampus */}
+                    <div className="space-y-2 text-xs mt-auto">
+                      <div className="flex items-start gap-2.5">
+                        <GraduationCap
+                          size={15}
+                          className="shrink-0 mt-0.5"
+                          style={{ color: "#B5652E" }}
+                        />
+                        <span className="line-clamp-1 font-medium" style={{ color: "rgba(35,43,36,0.75)" }}>
+                          {member.fakultas}
+                        </span>
+                      </div>
+                      <div className="flex items-start gap-2.5">
+                        <FileText
+                          size={15}
+                          className="shrink-0 mt-0.5"
+                          style={{ color: "#1F4D36" }}
+                        />
+                        <span className="line-clamp-1 font-semibold" style={{ color: "#232B24" }}>
+                          {member.prodi}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </button>
+              </Reveal>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* ─── MODAL DETAIL TERPERBAIKI ─── */}
+      {active && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm transition-opacity duration-300"
+          onClick={() => setActive(null)}
+        >
+          <div
+            className="w-full max-w-sm rounded-3xl overflow-hidden shadow-2xl transition-all transform duration-300 animate-in fade-in zoom-in-95 flex flex-col relative"
+            style={{ backgroundColor: "#FAF6EC" }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* 1. Banner Header Modal */}
+            <div
+              className="h-32 w-full relative shrink-0"
+              style={{
+                background: `linear-gradient(135deg, ${
+                  AVATAR_PALETTES[KKN_TEAM.findIndex((m) => m.id === active.id) % AVATAR_PALETTES.length]
+                } 0%, ${
+                  AVATAR_PALETTES[KKN_TEAM.findIndex((m) => m.id === active.id) % AVATAR_PALETTES.length]
+                }cc 100%)`,
+              }}
+            >
+              <button
+                onClick={() => setActive(null)}
+                className="absolute top-3.5 right-3.5 p-2 rounded-full bg-black/20 hover:bg-black/40 text-white transition-colors z-30"
+                aria-label="Tutup Modal"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            {/* 2. Foto / Avatar */}
+            <div className="absolute top-16 left-1/2 -translate-x-1/2 z-20">
+              {active.foto ? (
+                <div className="w-28 h-28 rounded-2xl overflow-hidden border-4 border-[#FAF6EC] shadow-xl bg-gray-100">
+                  <img
+                    src={active.foto}
+                    alt={active.nama}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              ) : (
+                <div
+                  className="w-28 h-28 rounded-2xl flex items-center justify-center text-3xl font-bold shadow-xl border-4 border-[#FAF6EC]"
+                  style={{
+                    backgroundColor:
+                      AVATAR_PALETTES[KKN_TEAM.findIndex((m) => m.id === active.id) % AVATAR_PALETTES.length],
+                    color: "#FFFFFF",
+                    fontFamily: "'Fraunces', serif",
+                  }}
+                >
+                  {getInitials(active.nama)}
+                </div>
+              )}
+            </div>
+
+            {/* 3. Content Detail */}
+            <div className="p-6 pt-16 text-center overflow-y-auto max-h-[calc(85vh-8rem)]">
+              <h3
+                className="text-xl font-bold mb-1.5 leading-snug"
+                style={{ fontFamily: "'Fraunces', serif", color: "#1F4D36" }}
+              >
+                {active.nama}
+              </h3>
+
+              <div className="mb-5 flex justify-center">
+                <span
+                  className="inline-block px-3.5 py-1 rounded-full text-xs font-bold shadow-sm"
+                  style={{
+                    backgroundColor: getJabatanStyle(active.jabatan).bg,
+                    color: getJabatanStyle(active.jabatan).text,
+                  }}
+                >
+                  {active.jabatan}
+                </span>
+              </div>
+
+              {/* Info Fakultas & Prodi */}
+              <div
+                className="rounded-2xl p-4 text-left space-y-4 mb-6 border"
+                style={{
+                  backgroundColor: "rgba(31,77,54,0.04)",
+                  borderColor: "rgba(31,77,54,0.08)",
+                }}
+              >
+                <div className="flex items-start gap-3.5">
+                  <div className="p-2 rounded-xl bg-white shadow-xs shrink-0">
+                    <GraduationCap size={18} style={{ color: "#B5652E" }} />
+                  </div>
+                  <div>
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-[#B5652E]">
+                      Fakultas
+                    </p>
+                    <p className="text-sm font-semibold text-[#232B24]">{active.fakultas}</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3.5">
+                  <div className="p-2 rounded-xl bg-white shadow-xs shrink-0">
+                    <FileText size={18} style={{ color: "#1F4D36" }} />
+                  </div>
+                  <div>
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-[#1F4D36]">
+                      Program Studi
+                    </p>
+                    <p className="text-sm font-semibold text-[#232B24]">{active.prodi}</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Tombol Tutup */}
+              <button
+                onClick={() => setActive(null)}
+                className="w-full py-3 rounded-xl text-sm font-semibold transition-all hover:opacity-95 shadow-md active:scale-98"
+                style={{ backgroundColor: "#1F4D36", color: "#FAF6EC" }}
+              >
+                Tutup
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
+
 // ─── WISATA ───────────────────────────────────────────────────────────────────
 
 const HVH_SLIDES = [
@@ -2263,9 +2785,7 @@ function WisataPotensi() {
                     { e: "🏛️", t: "7 Pilar Bersejarah (Kisah Prabu Siliwangi)" },
                     { e: "🏊", t: "Kolam Renang & Spot Sunset" },
                     { e: "🏨", t: "Resort Menginap" },
-                    { e: "💍", t: "Venue Outdoor Wedding" },
-                    { e: "🏄", t: "Flying Fox & Sepeda Air" },
-                    { e: "🚵", t: "ATV & Gazebo" },
+                    { e: "💍", t: "Venue Outdoor Wedding" }
                   ].map((f) => (
                     <div
                       key={f.t}
@@ -2617,21 +3137,21 @@ const NEWS = [
   },
   {
     id: 7,
-    title: "Senam",
-    date: "5 Juli 2026",
-    tag: "Kesehatan",
-    excerpt:
-      "Mahasiswa Kuliah Kerja Nyata (KKN) UNSIKA bersama warga Desa Cibodas melaksanakan kegiatan senam bersama sebagai salah satu upaya untuk meningkatkan kebugaran sekaligus mempererat tali silaturahmi dengan masyarakat. Kegiatan senam berlangsung dalam suasana yang penuh semangat dan antusiasme. Melalui kegiatan ini, mahasiswa KKN UNSIKA dan warga dapat berolahraga bersama serta menciptakan interaksi yang lebih dekat dan menyenangkan. Selain mendukung pola hidup sehat dan aktif, kegiatan senam bersama ini juga menjadi sarana untuk memperkuat kebersamaan dan hubungan kekeluargaan antara mahasiswa KKN UNSIKA dengan masyarakat Desa Cibodas.",
-    img: "/images/berita/senam.jpeg",
-  },
-    {
-    id: 8,
-    title: "Ngosrek",
-    date: "5 Juli 2026",
+    title: "Minggon",
+    date: "",
     tag: "Sosial",
     excerpt:
-      "Mahasiswa Kuliah Kerja Nyata (KKN) UNSIKA bersama warga Desa Cibodas melaksanakan kegiatan senam bersama sebagai salah satu upaya untuk meningkatkan kebugaran sekaligus mempererat tali silaturahmi dengan masyarakat. Kegiatan senam berlangsung dalam suasana yang penuh semangat dan antusiasme. Melalui kegiatan ini, mahasiswa KKN UNSIKA dan warga dapat berolahraga bersama serta menciptakan interaksi yang lebih dekat dan menyenangkan. Selain mendukung pola hidup sehat dan aktif, kegiatan senam bersama ini juga menjadi sarana untuk memperkuat kebersamaan dan hubungan kekeluargaan antara mahasiswa KKN UNSIKA dengan masyarakat Desa Cibodas.",
-    img: "/images/berita/senam.jpeg",
+      "Rapat Minggon Desa Cibodas adalah wadah komunikasi dan evaluasi berkala yang melibatkan Pemerintah Desa Cibodas beserta seluruh elemen kelembagaan desa, termasuk unsur Babinsa, Bhabinkamtibmas, serta para Ketua RT dan RW. Melalui kegiatan ini, Pemerintah Desa Cibodas meninjau ketercapaian program kerja, mengevaluasi efektivitas pelayanan warga, serta mengidentifikasi isu-isu sosial, keamanan, dan kebersihan lingkungan yang berkembang di masyarakat. Rapat ini menjadi sarana krusial untuk memastikan setiap kebijakan desa berjalan transparan, terarah, dan menjawab kebutuhan warga Desa Cibodas.",
+    img: "/images/berita/minggon.jpeg",
+  },
+  {
+    id: 8,
+    title: "Ngosrek",
+    date: "Setiap hari selasa dan jumat",
+    tag: "Sosial",
+    excerpt:
+      "Program Ngosrek Desa Cibodas merupakan kegiatan gotong royong kebersihan lingkungan yang dilaksanakan secara rutin setiap hari Selasa dan Jumat. Kegiatan ini melibatkan jajaran Pemerintah Desa Cibodas, lembaga kemasyarakatan, serta seluruh warga di lingkungan RT dan RW. Berfokus pada pembersihan saluran air, jalan lingkungan, dan fasilitas umum, aksi Ngosrek bertujuan untuk menciptakan lingkungan desa yang bersih, sehat, serta asri. Selain untuk mencegah timbulnya sarang penyakit dan genangan air, kegiatan berkala ini juga menjadi sarana efektif dalam membudayakan kembali semangat gotong royong serta mempererat tali silaturahmi antarwarga Desa Cibodas.",
+    img: "/images/berita/ngosrek.jpeg",
   },
 ];
 
@@ -3364,284 +3884,7 @@ function KontakFooter() {
 }
 
 
-// kkn
-// ─── TIM KKN ─────────────────────────────────────────────────────────────────
 
-interface KKNMember {
-  id: string;
-  nama: string;
-  jabatan: string;
-  fakultas: string;
-  prodi: string;
-
-}
-
-const KKN_TEAM: KKNMember[] = [
-  { id: "1", nama: "Albarqi Surosentono", jabatan: "Ketua", fakultas: "Agama Islam", prodi: "Pendidikan Agama Islam" },
-  { id: "2", nama: "Elyona Ganis Azka", jabatan: "Sekretaris 1", fakultas: "Ilmu Kesehatan", prodi: "Farmasi" },
-  { id: "3", nama: "Nania Azzahra", jabatan: "Sekretaris 2", fakultas: "Ilmu Komputer", prodi: "Informatika" },
-  { id: "4", nama: "Nasywa Nur Assifa", jabatan: "Bendahara", fakultas: "Ekonomi dan Bisnis", prodi: "Akuntansi" },
-  { id: "5", nama: "Muhammad Faisal Al-Ghifari", jabatan: "Divisi Acara", fakultas: "Ekonomi dan Bisnis", prodi: "Manajemen" },
-  { id: "6", nama: "Muhammad Thoriq Syah Gumay", jabatan: "Divisi Acara", fakultas: "Teknik", prodi: "Teknik Elektro" },
-  { id: "7", nama: "Vina Virnalia", jabatan: "Divisi Acara", fakultas: "Teknik", prodi: "Teknik Industri" },
-  { id: "8", nama: "Kayla Agianisa Halim", jabatan: "Divisi Humas", fakultas: "Agama Islam", prodi: "Manajemen Pendidikan Islam" },
-  { id: "9", nama: "Rosiana  Gita Safitri", jabatan: "Divisi Humas", fakultas: "Ilmu Sosial dan Politik", prodi: "Ilmu Pemerintahan" },
-  { id: "10", nama: "Khairunnisa Lubis", jabatan: "Divisi Logistik dan Konsumsi", fakultas: "Ekonomi dan Bisnis", prodi: "Manajemen" },
-  { id: "11", nama: "Yogi Dwi Saputra", jabatan: "Divisi Logistik dan Konsumsi", fakultas: "Teknik", prodi: "Teknik Industri" },
-  { id: "12", nama: "Mukendi", jabatan: "Divisi Publikasi, Dekorasi, dan Dokumentasi", fakultas: "Ilmu Sosial dan Politik", prodi: "Ilmu Komunikasi" },
-  { id: "13", nama: "Sulthan Fauzan Fachkri", jabatan: "Divisi Publikasi, Dekorasi, dan Dokumentasi", fakultas: "Ilmu Komputer", prodi: "Informatika" },
-
-];
-
-const JABATAN_COLORS: Record<string, { bg: string; text: string }> = {
-  "Ketua": { bg: "#972d80", text: "#e6e4e0" },
-  "Sekretaris": { bg: "#B5652E", text: "#FAF6EC" },
-  "Bendahara": { bg: "#3E7A56", text: "#FAF6EC" },
-};
-
-function getJabatanStyle(jabatan: string) {
-  if (JABATAN_COLORS[jabatan]) return JABATAN_COLORS[jabatan];
-  return { bg: "#ffc0cb", text: "#ffb700" };
-}
-
-function getInitials(nama: string) {
-  return nama.split(" ").slice(0, 2).map((w) => w[0]).join("").toUpperCase();
-}
-
-const AVATAR_PALETTES = [
-  "#1F4D36", "#3E7A56", "#B5652E", "#4F84A8", "#7A5230",
-  "#2E6B4F", "#A05C28", "#1A3D5C", "#4D3A20", "#2D5E40",
-];
-
-function ProfilTimKKN() {
-  const [active, setActive] = useState<KKNMember | null>(null);
-
-  return (
-    <section
-      id="timkkn"
-      className="py-20 px-4"
-      style={{ backgroundColor: "#F0EBE0" }}
-    >
-      <div className="max-w-6xl mx-auto">
-        <Reveal>
-          <SectionTitle
-            badge="Tim KKN"
-            title="Profil Tim KKN Desa Cibodas"
-            subtitle="Mahasiswa Kuliah Kerja Nyata yang berdedikasi membangun bersama masyarakat Desa Cibodas."
-          />
-        </Reveal>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-          {KKN_TEAM.map((member, i) => {
-            const avatarColor = AVATAR_PALETTES[i % AVATAR_PALETTES.length];
-            const jabStyle = getJabatanStyle(member.jabatan);
-            return (
-              <Reveal key={member.id} delay={i * 0.055}>
-                <button
-                  onClick={() => setActive(member)}
-                  className="w-full text-left rounded-2xl overflow-hidden group transition-all duration-300 hover:-translate-y-2"
-                  style={{
-                    backgroundColor: "#fff",
-                    boxShadow: "0 4px 24px rgba(31,77,54,0.08)",
-                    border: "1px solid rgba(31,77,54,0.07)",
-                  }}
-                >
-                  {/* Avatar header */}
-                  <div
-                    className="h-28 flex items-center justify-center relative overflow-hidden"
-                    style={{
-                      background: `linear-gradient(135deg, ${avatarColor} 0%, ${avatarColor}cc 100%)`,
-                    }}
-                  >
-                    <div
-                      className="absolute inset-0 opacity-10"
-                      style={{
-                        backgroundImage: "radial-gradient(circle at 30% 70%, #fff 1px, transparent 1px)",
-                        backgroundSize: "22px 22px",
-                      }}
-                    />
-                    <div
-                      className="w-16 h-16 rounded-full flex items-center justify-center text-xl font-bold z-10"
-                      style={{
-                        backgroundColor: "rgba(255,255,255,0.18)",
-                        border: "2px solid rgba(255,255,255,0.35)",
-                        color: "#fff",
-                        fontFamily: "'Fraunces', serif",
-                      }}
-                    >
-                      {getInitials(member.nama)}
-                    </div>
-
-                    {/* Jabatan badge */}
-                    <div
-                      className="absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-[10px] font-bold"
-                      style={{ backgroundColor: jabStyle.bg, color: jabStyle.text }}
-                    >
-                      {member.jabatan}
-                    </div>
-                  </div>
-
-                  {/* Info */}
-                  <div className="p-4">
-                    <h3
-                      className="font-bold text-sm mb-3 leading-snug"
-                      style={{ fontFamily: "'Fraunces', serif", color: "#1F4D36" }}
-                    >
-                      {member.nama}
-                    </h3>
-
-                    <div className="space-y-1.5">
-                      <div className="flex items-start gap-2">
-                        <GraduationCap
-                          size={13}
-                          className="shrink-0 mt-0.5"
-                          style={{ color: "#B5652E" }}
-                        />
-                        <span
-                          className="text-xs leading-tight"
-                          style={{ color: "rgba(35,43,36,0.65)" }}
-                        >
-                          {member.fakultas}
-                        </span>
-                      </div>
-                      <div className="flex items-start gap-2">
-                        <FileText
-                          size={13}
-                          className="shrink-0 mt-0.5"
-                          style={{ color: "#1F4D36" }}
-                        />
-                        <span
-                          className="text-xs font-medium leading-tight"
-                          style={{ color: "#232B24" }}
-                        >
-                          {member.prodi}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </button>
-              </Reveal>
-            );
-          })}
-        </div>
-
-        {/* Summary strip */}
-        <Reveal delay={0.15}>
-          <div
-            className="mt-10 rounded-2xl p-6 md:p-8 grid grid-cols-2 md:grid-cols-4 gap-4 text-center"
-            style={{ backgroundColor: "#1F4D36" }}
-          >
-            {[
-              { value: KKN_TEAM.length.toString(), label: "Anggota Tim" },
-              {
-                value: [...new Set(KKN_TEAM.map((m) => m.fakultas))].length.toString(),
-                label: "Fakultas",
-              },
-              {
-                value: [...new Set(KKN_TEAM.map((m) => m.prodi))].length.toString(),
-                label: "Program Studi",
-              },
-              { value: "2026", label: "Tahun Penempatan" },
-            ].map((s) => (
-              <div key={s.label}>
-                <div
-                  className="text-3xl font-bold mb-1"
-                  style={{ fontFamily: "'Fraunces', serif", color: "#E8AA3D" }}
-                >
-                  {s.value}
-                </div>
-                <div className="text-xs" style={{ color: "rgba(250,246,236,0.65)" }}>
-                  {s.label}
-                </div>
-              </div>
-            ))}
-          </div>
-        </Reveal>
-      </div>
-
-      {/* Detail modal */}
-      {active && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50"
-          onClick={() => setActive(null)}
-        >
-          <div
-            className="rounded-2xl overflow-hidden max-w-sm w-full shadow-2xl"
-            style={{ backgroundColor: "#FAF6EC" }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Modal avatar header */}
-            <div
-              className="h-36 flex items-center justify-center relative"
-              style={{
-                background: `linear-gradient(135deg, ${AVATAR_PALETTES[KKN_TEAM.findIndex(m => m.id === active.id) % AVATAR_PALETTES.length]} 0%, ${AVATAR_PALETTES[KKN_TEAM.findIndex(m => m.id === active.id) % AVATAR_PALETTES.length]}bb 100%)`,
-              }}
-            >
-              <div
-                className="w-20 h-20 rounded-full flex items-center justify-center text-2xl font-bold"
-                style={{
-                  backgroundColor: "rgba(255,255,255,0.2)",
-                  border: "3px solid rgba(255,255,255,0.4)",
-                  color: "#fff",
-                  fontFamily: "'Fraunces', serif",
-                }}
-              >
-                {getInitials(active.nama)}
-              </div>
-            </div>
-
-            <div className="p-6 text-center">
-              <h3
-                className="text-xl font-bold mb-1"
-                style={{ fontFamily: "'Fraunces', serif", color: "#1F4D36" }}
-              >
-                {active.nama}
-              </h3>
-
-              <span
-                className="inline-block px-3 py-1 rounded-full text-xs font-bold mb-5"
-                style={{
-                  backgroundColor: getJabatanStyle(active.jabatan).bg,
-                  color: getJabatanStyle(active.jabatan).text,
-                }}
-              >
-                {active.jabatan}
-              </span>
-
-              <div
-                className="rounded-xl p-4 text-left space-y-3 mb-5"
-                style={{ backgroundColor: "rgba(31,77,54,0.06)" }}
-              >
-                <div className="flex items-start gap-3">
-                  <GraduationCap size={16} style={{ color: "#B5652E" }} className="shrink-0 mt-0.5" />
-                  <div>
-                    <p className="text-xs font-semibold mb-0.5" style={{ color: "#B5652E" }}>Fakultas</p>
-                    <p className="text-sm" style={{ color: "#232B24" }}>{active.fakultas}</p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <FileText size={16} style={{ color: "#1F4D36" }} className="shrink-0 mt-0.5" />
-                  <div>
-                    <p className="text-xs font-semibold mb-0.5" style={{ color: "#1F4D36" }}>Program Studi</p>
-                    <p className="text-sm" style={{ color: "#232B24" }}>{active.prodi}</p>
-                  </div>
-                </div>
-              </div>
-
-              <button
-                onClick={() => setActive(null)}
-                className="px-5 py-2 rounded-full text-sm font-medium w-full transition-all hover:opacity-90"
-                style={{ backgroundColor: "#1F4D36", color: "#FAF6EC" }}
-              >
-                Tutup
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-    </section>
-  );
-}
 
 // ─── APP ─────────────────────────────────────────────────────────────────────
 
@@ -3671,13 +3914,13 @@ export default function App() {
       <Statistik />
       <PetaWilayah />
       <Pemerintahan />
+      <ProfilTimKKN />
       <WisataPotensi />
       <UMKM />
       <Berita />
       <Galeri />
       <LayananPublik />
       <KontakFooter />
-      <ProfilTimKKN />
     </div>
   );
 }

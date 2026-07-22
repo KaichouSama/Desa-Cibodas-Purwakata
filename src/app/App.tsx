@@ -241,26 +241,15 @@ function Navbar() {
             onClick={() => go("#beranda")}
             className="flex items-center gap-3 flex-shrink-0"
           >
-            <div
-              className="w-9 h-9 rounded-xl flex items-center justify-center"
-              style={{
-                background: "linear-gradient(135deg, #1F4D36 0%, #3E7A56 100%)",
-              }}
-            >
-              <svg
-                viewBox="0 0 32 32"
-                className="w-5 h-5"
-                fill="none"
-                stroke="#FAF6EC"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M16 4 L6 18 H26 Z" />
-                <path d="M10 18 L6 26 H26 L22 18" />
-                <ellipse cx="16" cy="11" rx="2.5" ry="1.5" fill="#E8AA3D" stroke="none" />
-              </svg>
+
+            <div className="w-10 h-10 rounded-xl overflow-hidden flex-shrink-0 flex items-center justify-center">
+              <img
+                src="/images/logo/logo1.png" // 👈 Masukkan path/URL file logomu di sini
+                alt="Logo Desa Cibodas"
+                className="w-full h-full object-contain"
+              />
             </div>
+
             <div className="leading-tight">
               <div
                 className="font-bold text-sm"
@@ -2258,7 +2247,7 @@ const KKN_TEAM: KKNMember[] = [
     jabatan: "Divisi PDD",
     fakultas: "Ilmu Komputer",
     prodi: "Informatika",
-    foto: "",
+    foto: "/images/tim/sulthan.jpeg",
   },
 ];
 
@@ -2325,73 +2314,73 @@ export function ProfilTimKKN() {
           />
         </Reveal>
 
-{/* ─── BANNER FOTO BERSAMA (FOTBAR) TIM ─── */}
-<Reveal delay={0.05}>
-  <div className="mb-14 relative group">
-    <div
-      className="relative w-full h-[300px] sm:h-[420px] md:h-[520px] rounded-3xl overflow-hidden shadow-2xl border-4 flex items-center justify-center bg-black/90"
-      style={{ borderColor: "#FAF6EC" }}
-    >
-      {/* 1. Background Blur (Mengisi Ruang Kosong Secara Elegan) */}
-      <img
-        src={FOTO_BERSAMA_URL}
-        alt=""
-        aria-hidden="true"
-        className="absolute inset-0 w-full h-full object-cover blur-2xl opacity-40 scale-110 select-none pointer-events-none"
-      />
+        {/* ─── BANNER FOTO BERSAMA (FOTBAR) TIM ─── */}
+        <Reveal delay={0.05}>
+          <div className="mb-14 relative group">
+            <div
+              className="relative w-full h-[300px] sm:h-[420px] md:h-[520px] rounded-3xl overflow-hidden shadow-2xl border-4 flex items-center justify-center bg-black/90"
+              style={{ borderColor: "#FAF6EC" }}
+            >
+              {/* 1. Background Blur (Mengisi Ruang Kosong Secara Elegan) */}
+              <img
+                src={FOTO_BERSAMA_URL}
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full object-cover blur-2xl opacity-40 scale-110 select-none pointer-events-none"
+              />
 
-      {/* 2. Foto Utama Full / Penuh (Tidak Terpotong) */}
-      <img
-        src={FOTO_BERSAMA_URL}
-        alt="Foto Bersama Tim KKN Desa Cibodas"
-        className="relative z-10 max-w-full max-h-full object-contain group-hover:scale-[1.02] transition-transform duration-500 ease-out"
-      />
+              {/* 2. Foto Utama Full / Penuh (Tidak Terpotong) */}
+              <img
+                src={FOTO_BERSAMA_URL}
+                alt="Foto Bersama Tim KKN Desa Cibodas"
+                className="relative z-10 max-w-full max-h-full object-contain group-hover:scale-[1.02] transition-transform duration-500 ease-out"
+              />
 
-      {/* 3. Gradient Overlay untuk keterbacaan Teks */}
-      <div className="absolute inset-0 z-20 bg-gradient-to-t from-black/85 via-transparent to-black/30 pointer-events-none" />
+              {/* 3. Gradient Overlay untuk keterbacaan Teks */}
+              <div className="absolute inset-0 z-20 bg-gradient-to-t from-black/85 via-transparent to-black/30 pointer-events-none" />
 
-      {/* 4. Badge Tag (Atas) */}
-      <div className="absolute top-3 left-3 sm:top-5 sm:left-5 z-30 flex gap-2">
-        <span
-          className="inline-flex items-center gap-1.5 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold backdrop-blur-md shadow-md"
-          style={{ backgroundColor: "rgba(250, 246, 236, 0.92)", color: "#1F4D36" }}
-        >
-          <Users size={14} /> Keakraban KKN
-        </span>
-        <span
-          className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold backdrop-blur-md shadow-md text-white"
-          style={{ backgroundColor: "rgba(31, 77, 54, 0.8)" }}
-        >
-          <MapPin size={14} /> Desa Cibodas
-        </span>
-      </div>
+              {/* 4. Badge Tag (Atas) */}
+              <div className="absolute top-3 left-3 sm:top-5 sm:left-5 z-30 flex gap-2">
+                <span
+                  className="inline-flex items-center gap-1.5 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold backdrop-blur-md shadow-md"
+                  style={{ backgroundColor: "rgba(250, 246, 236, 0.92)", color: "#1F4D36" }}
+                >
+                  <Users size={14} /> Keakraban KKN
+                </span>
+                <span
+                  className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold backdrop-blur-md shadow-md text-white"
+                  style={{ backgroundColor: "rgba(31, 77, 54, 0.8)" }}
+                >
+                  <MapPin size={14} /> Desa Cibodas
+                </span>
+              </div>
 
-      {/* 5. Caption & Stat Badges (Bawah) */}
-      <div className="absolute bottom-0 inset-x-0 p-4 sm:p-6 md:p-8 z-30 text-white flex flex-col md:flex-row md:items-end justify-between gap-3 md:gap-4 pointer-events-none">
-        <div className="max-w-xl">
-          <p className="text-[11px] sm:text-xs font-semibold text-[#E2D8C3] uppercase tracking-widest mb-0.5 sm:mb-1 flex items-center gap-1.5">
-            <Heart size={13} className="text-rose-400 fill-rose-400" /> Satu Pengabdian, Seribu Kenangan
-          </p>
-          <h3 className="text-lg sm:text-2xl md:text-3xl font-bold leading-tight drop-shadow-md" style={{ fontFamily: "'Fraunces', serif" }}>
-            Kebersamaan Tim KKN Desa Cibodas
-          </h3>
-        </div>
+              {/* 5. Caption & Stat Badges (Bawah) */}
+              <div className="absolute bottom-0 inset-x-0 p-4 sm:p-6 md:p-8 z-30 text-white flex flex-col md:flex-row md:items-end justify-between gap-3 md:gap-4 pointer-events-none">
+                <div className="max-w-xl">
+                  <p className="text-[11px] sm:text-xs font-semibold text-[#E2D8C3] uppercase tracking-widest mb-0.5 sm:mb-1 flex items-center gap-1.5">
+                    <Heart size={13} className="text-rose-400 fill-rose-400" /> Satu Pengabdian, Seribu Kenangan
+                  </p>
+                  <h3 className="text-lg sm:text-2xl md:text-3xl font-bold leading-tight drop-shadow-md" style={{ fontFamily: "'Fraunces', serif" }}>
+                    Kebersamaan Tim KKN Desa Cibodas
+                  </h3>
+                </div>
 
-        {/* Stat Badges */}
-        <div className="flex items-center gap-2.5 shrink-0 self-start md:self-auto">
-          <div className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl sm:rounded-2xl bg-black/40 backdrop-blur-md border border-white/20 text-center">
-            <p className="text-sm sm:text-lg font-bold leading-none">13</p>
-            <p className="text-[9px] sm:text-[10px] text-gray-200 mt-0.5 sm:mt-1 uppercase tracking-wider">Anggota</p>
+                {/* Stat Badges */}
+                <div className="flex items-center gap-2.5 shrink-0 self-start md:self-auto">
+                  <div className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl sm:rounded-2xl bg-black/40 backdrop-blur-md border border-white/20 text-center">
+                    <p className="text-sm sm:text-lg font-bold leading-none">13</p>
+                    <p className="text-[9px] sm:text-[10px] text-gray-200 mt-0.5 sm:mt-1 uppercase tracking-wider">Anggota</p>
+                  </div>
+                  <div className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl sm:rounded-2xl bg-black/40 backdrop-blur-md border border-white/20 text-center">
+                    <p className="text-sm sm:text-lg font-bold leading-none">5</p>
+                    <p className="text-[9px] sm:text-[10px] text-gray-200 mt-0.5 sm:mt-1 uppercase tracking-wider">Divisi</p>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-          <div className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl sm:rounded-2xl bg-black/40 backdrop-blur-md border border-white/20 text-center">
-            <p className="text-sm sm:text-lg font-bold leading-none">5</p>
-            <p className="text-[9px] sm:text-[10px] text-gray-200 mt-0.5 sm:mt-1 uppercase tracking-wider">Divisi</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</Reveal>
+        </Reveal>
 
         {/* Filter Navigation */}
         <Reveal delay={0.08}>
@@ -2550,11 +2539,9 @@ export function ProfilTimKKN() {
             <div
               className="h-32 w-full relative shrink-0"
               style={{
-                background: `linear-gradient(135deg, ${
-                  AVATAR_PALETTES[KKN_TEAM.findIndex((m) => m.id === active.id) % AVATAR_PALETTES.length]
-                } 0%, ${
-                  AVATAR_PALETTES[KKN_TEAM.findIndex((m) => m.id === active.id) % AVATAR_PALETTES.length]
-                }cc 100%)`,
+                background: `linear-gradient(135deg, ${AVATAR_PALETTES[KKN_TEAM.findIndex((m) => m.id === active.id) % AVATAR_PALETTES.length]
+                  } 0%, ${AVATAR_PALETTES[KKN_TEAM.findIndex((m) => m.id === active.id) % AVATAR_PALETTES.length]
+                  }cc 100%)`,
               }}
             >
               <button
@@ -2817,7 +2804,7 @@ function WisataPotensi() {
                     className="text-xs mt-1.5 italic"
                     style={{ color: "rgba(35,43,36,0.45)" }}
                   >
-                    * Harga tiket & jam operasional dapat berubah. Cek info
+                    Harga tiket & jam operasional dapat berubah. Cek info
                     terbaru sebelum berkunjung.
                   </p>
                 </div>

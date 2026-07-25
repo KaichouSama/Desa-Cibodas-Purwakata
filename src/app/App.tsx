@@ -1212,12 +1212,12 @@ export function PetaWilayah() {
   };
 
   const pins: Pin[] = [
-    { id: "Keripik Simanalagi", lat: -6.629891, lng: 107.407697, label: "Keripik Simanalagi", cat: "UMKM", color: "#FF7F50", image: "https://images.unsplash.com/photo-1599490659213-e2b9527bd087?auto=format&fit=crop&w=400&q=80", gmapUrl: "https://maps.google.com/?q=-6.629891,107.407697" },
-    { id: "Peyeum Ibu Haryati", lat: -6.636299, lng: 107.417679, label: "Peyeum Ibu Haryati", cat: "UMKM", color: "#FF7F50" },
-    { id: "Tape Teh Oneng", lat: -6.627090, lng: 107.419256, label: "Tape Teh Oneng", cat: "UMKM", color: "#FF7F50" },
-    { id: "Peyeum Haji Bajang", lat: -6.627262, lng: 107.418458, label: "Peyeum Haji Bajang", cat: "UMKM", color: "#FF7F50" },
-    { id: "Gaplek Ngabret", lat: -6.636178, lng: 107.415497, label: "Gaplek Ngabret", cat: "UMKM", color: "#FF7F50" },
-    { id: "Tape Bapak Adi", lat: -6.627592, lng: 107.416070, label: "Tape Bapak Adi", cat: "UMKM", color: "#FF7F50" },
+    { id: "Keripik Simanalagi", lat: -6.629891, lng: 107.407697, label: "Keripik Simanalagi", cat: "UMKM", color: "#FF7F50", gmapUrl: "https://maps.app.goo.gl/eM9daLeaCQqW3r4x6" },
+    { id: "Peyeum Ibu Haryati", lat: -6.636299, lng: 107.417679, label: "Peyeum Ibu Haryati", cat: "UMKM", color: "#FF7F50", gmapUrl: "https://maps.app.goo.gl/S2wA5EjYz1ADQ4G79?g_st=ac" },
+    { id: "Tape Teh Oneng", lat: -6.627090, lng: 107.419256, label: "Tape Teh Oneng", cat: "UMKM", color: "#FF7F50", gmapUrl: "https://maps.app.goo.gl/Qmn6AxS5fWcAWsig8?g_st=ac" },
+    { id: "Peyeum Haji Bajang", lat: -6.627262, lng: 107.418458, label: "Peyeum Haji Bajang", cat: "UMKM", color: "#FF7F50", gmapUrl: "https://maps.app.goo.gl/8njrBtTXDV7qYZ1j6?g_st=ac" },
+    { id: "Gaplek Ngabret", lat: -6.636178, lng: 107.415497, label: "Gaplek Ngabret", cat: "UMKM", color: "#FF7F50", gmapUrl: "https://maps.app.goo.gl/VhKHxeUGgZDuj1fF9" },
+    { id: "Tape Bapak Adi", lat: -6.627592, lng: 107.416070, label: "Tape Bapak Adi", cat: "UMKM", color: "#FF7F50", gmapUrl: "https://maps.app.goo.gl/WQ5eXBMGcYPMaHnS8?g_st=ac" },
   ];
 
   const legendItems = [
@@ -2151,7 +2151,7 @@ const KKN_TEAM: KKNMember[] = [
     jabatan: "Ketua",
     fakultas: "Agama Islam",
     prodi: "Pendidikan Agama Islam",
-    foto: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400",
+    foto: "",
   },
   {
     id: "2",
@@ -2247,7 +2247,7 @@ const KKN_TEAM: KKNMember[] = [
     jabatan: "Divisi PDD",
     fakultas: "Ilmu Komputer",
     prodi: "Informatika",
-    foto: "/images/tim/sulthan.jpeg",
+    foto: "",
   },
 ];
 
@@ -3635,15 +3635,15 @@ function KontakFooter() {
                     },
                     {
                       Icon: Phone,
-                      text: "+62 [Nomor Telepon Kantor Desa] — placeholder",
+                      text: "+62 [Nomor Telepon Kantor Desa]",
                     },
                     {
                       Icon: Mail,
-                      text: "desacibodas@purwakartakab.go.id — placeholder",
+                      text: "desacibodas@purwakartakab.go.id",
                     },
                     {
                       Icon: MessageCircle,
-                      text: "WhatsApp: +62 [Nomor WA Desa] — placeholder",
+                      text: "WhatsApp: +62 [Nomor WA Desa]",
                     },
                   ].map(({ Icon, text }) => (
                     <div

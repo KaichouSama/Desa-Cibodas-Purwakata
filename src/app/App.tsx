@@ -782,24 +782,122 @@ function ProfilDesa() {
       </div>
     </div>,
 
-    <div key="visimisi">
-      {placeholder(
-        "Placeholder — Visi & Misi Resmi",
-        "[Isi dengan visi dan misi resmi Pemerintah Desa Cibodas periode 2021–2027 sesuai dokumen RPJMDes atau peraturan desa yang ditetapkan oleh Kepala Desa Cep Supriatna.]"
-      )}
+    <div key="visi-misi" className="space-y-6">
+      {/* 1. KARTU VISI DESA */}
       <div
-        className="rounded-2xl p-6 text-center"
-        style={{ backgroundColor: "rgba(232,170,61,0.08)" }}
+        className="rounded-2xl p-6 border-l-4 shadow-sm"
+        style={{
+          backgroundColor: "rgba(31,77,54,0.06)",
+          borderColor: "#1F4D36",
+        }}
       >
-        <p
-          className="text-base italic leading-relaxed"
-          style={{ color: "rgba(35,43,36,0.7)" }}
+        <div className="flex items-center gap-2 mb-3">
+          <span className="text-xs font-bold px-2.5 py-1 rounded text-white bg-[#1F4D36]">
+            VISI DESA CIBODAS
+          </span>
+          <span className="text-xs text-gray-500 font-medium">Periode Jabatan</span>
+        </div>
+
+        <h3
+          className="font-bold text-xl sm:text-2xl leading-snug mb-3"
+          style={{ fontFamily: "'Fraunces', serif", color: "#1F4D36" }}
         >
-          "Mari bersama membangun Desa Cibodas yang maju, transparan, dan
-          sejahtera."
+          "Terwujudnya Desa Cibodas yang Maju, Mandiri, Sejahtera, dan Berkelanjutan Berlandaskan Nilai Agama dan Gotong Royong."
+        </h3>
+
+        <p className="text-xs sm:text-sm leading-relaxed" style={{ color: "rgba(35,43,36,0.75)" }}>
+          Komitmen Pemerintah Desa Cibodas di bawah kepemimpinan Kepala Desa <strong>Cep Supriatna</strong> dalam mendorong percepatan pembangunan infrastruktur, tata kelola yang transparan, serta peningkatan kualitas hidup seluruh warga desa.
         </p>
-        <p className="text-sm mt-3" style={{ color: "#B5652E" }}>
-          — Cep Supriatna, Kepala Desa Cibodas 2021–2029
+      </div>
+
+      {/* 2. DAFTAR MISI DESA */}
+      <div>
+        <h3
+          className="font-bold text-lg mb-4 flex items-center gap-2"
+          style={{ fontFamily: "'Fraunces', serif", color: "#1F4D36" }}
+        >
+          🎯 Misi Pembangunan Desa
+        </h3>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {/* MISI 1 */}
+          <div className="bg-white/70 rounded-2xl p-4 border border-emerald-900/10 shadow-sm hover:shadow-md transition-shadow">
+            <div className="flex items-center gap-3 mb-2">
+              <div
+                className="w-8 h-8 rounded-xl flex items-center justify-center text-white font-bold text-xs"
+                style={{ backgroundColor: "#1F4D36" }}
+              >
+                01
+              </div>
+              <h4 className="font-semibold text-sm" style={{ color: "#232B24" }}>
+                Pemerintahan & Pelayanan Publik
+              </h4>
+            </div>
+            <p className="text-xs text-gray-600 leading-relaxed pl-11">
+              Mewujudkan tata kelola pemerintahan desa yang jujur, transparan, akuntabel, dan responsif terhadap kebutuhan serta pelayanan masyarakat secara adil.
+            </p>
+          </div>
+
+          {/* MISI 2 */}
+          <div className="bg-white/70 rounded-2xl p-4 border border-emerald-900/10 shadow-sm hover:shadow-md transition-shadow">
+            <div className="flex items-center gap-3 mb-2">
+              <div
+                className="w-8 h-8 rounded-xl flex items-center justify-center text-white font-bold text-xs"
+                style={{ backgroundColor: "#B5652E" }}
+              >
+                02
+              </div>
+              <h4 className="font-semibold text-sm" style={{ color: "#232B24" }}>
+                Infrastruktur & Sarana Lingkungan
+              </h4>
+            </div>
+            <p className="text-xs text-gray-600 leading-relaxed pl-11">
+              Meningkatkan kualitas infrastruktur jalan desa, sarana air bersih, jaringan drainase/bronjong, serta pemeliharaan fasilitas umum di setiap wilayah RT/RW.
+            </p>
+          </div>
+
+          {/* MISI 3 */}
+          <div className="bg-white/70 rounded-2xl p-4 border border-emerald-900/10 shadow-sm hover:shadow-md transition-shadow">
+            <div className="flex items-center gap-3 mb-2">
+              <div
+                className="w-8 h-8 rounded-xl flex items-center justify-center text-white font-bold text-xs"
+                style={{ backgroundColor: "#B5652E" }}
+              >
+                03
+              </div>
+              <h4 className="font-semibold text-sm" style={{ color: "#232B24" }}>
+                Pemberdayaan Ekonomi Lokal
+              </h4>
+            </div>
+            <p className="text-xs text-gray-600 leading-relaxed pl-11">
+              Mendorong kemandirian ekonomi warga melalui penguatan UMKM, optimalisasi potensi sektor pertanian/perkebunan, dan pengembangan BUMDes.
+            </p>
+          </div>
+
+          {/* MISI 4 */}
+          <div className="bg-white/70 rounded-2xl p-4 border border-emerald-900/10 shadow-sm hover:shadow-md transition-shadow">
+            <div className="flex items-center gap-3 mb-2">
+              <div
+                className="w-8 h-8 rounded-xl flex items-center justify-center text-white font-bold text-xs"
+                style={{ backgroundColor: "#1F4D36" }}
+              >
+                04
+              </div>
+              <h4 className="font-semibold text-sm" style={{ color: "#232B24" }}>
+                Sosial, Agama & Kebudayaan
+              </h4>
+            </div>
+            <p className="text-xs text-gray-600 leading-relaxed pl-11">
+              Meningkatkan kegiatan keagamaan, pembinaan generasi muda dan santri, serta merawat tradisi kebudayaan lokal dan semangat gotong royong antarwarga.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* 3. KARTU SLOGAN / CATATAN */}
+      <div className="p-4 rounded-xl text-center bg-emerald-900/5 border border-emerald-900/10">
+        <p className="text-xs font-medium italic text-emerald-900">
+          "Bersama Membangun Desa Cibodas: Transparan dalam Pelayanan, Nyata dalam Pembangunan."
         </p>
       </div>
     </div>,
@@ -2151,7 +2249,7 @@ const KKN_TEAM: KKNMember[] = [
     jabatan: "Ketua",
     fakultas: "Agama Islam",
     prodi: "Pendidikan Agama Islam",
-    foto: "images/tim/barqi.png",
+    foto: "images/tim/barqi.jpg",
   },
   {
     id: "2",
@@ -2183,7 +2281,7 @@ const KKN_TEAM: KKNMember[] = [
     jabatan: "Divisi Acara",
     fakultas: "Ekonomi dan Bisnis",
     prodi: "Manajemen",
-    foto: "images/tim/faishal.png",
+    foto: "images/tim/faishal.jpg",
   },
   {
     id: "6",
@@ -2191,7 +2289,7 @@ const KKN_TEAM: KKNMember[] = [
     jabatan: "Divisi Acara",
     fakultas: "Teknik",
     prodi: "Teknik Elektro",
-    foto: "images/tim/thoriq.png",
+    foto: "images/tim/thoriq.jpg",
   },
   {
     id: "7",
@@ -2199,7 +2297,7 @@ const KKN_TEAM: KKNMember[] = [
     jabatan: "Divisi Acara",
     fakultas: "Teknik",
     prodi: "Teknik Industri",
-    foto: "images/tim/endi.png",
+    foto: "images/tim/vina.png",
   },
   {
     id: "8",
@@ -2231,7 +2329,7 @@ const KKN_TEAM: KKNMember[] = [
     jabatan: "Divisi Logistik & Konsumsi",
     fakultas: "Teknik",
     prodi: "Teknik Industri",
-    foto: "images/tim/yogi.png",
+    foto: "images/tim/yogi.jpg",
   },
   {
     id: "12",
@@ -2239,7 +2337,7 @@ const KKN_TEAM: KKNMember[] = [
     jabatan: "Divisi PDD",
     fakultas: "Ilmu Sosial dan Politik",
     prodi: "Ilmu Komunikasi",
-    foto: "images/tim/endi.png",
+    foto: "images/tim/endi.jpg",
   },
   {
     id: "13",

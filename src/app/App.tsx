@@ -2151,7 +2151,7 @@ const KKN_TEAM: KKNMember[] = [
     jabatan: "Ketua",
     fakultas: "Agama Islam",
     prodi: "Pendidikan Agama Islam",
-    foto: "",
+    foto: "images/tim/barqi.png",
   },
   {
     id: "2",
@@ -2159,7 +2159,7 @@ const KKN_TEAM: KKNMember[] = [
     jabatan: "Sekretaris 1",
     fakultas: "Ilmu Kesehatan",
     prodi: "Farmasi",
-    foto: "",
+    foto: "images/tim/elyona.png",
   },
   {
     id: "3",
@@ -2167,7 +2167,7 @@ const KKN_TEAM: KKNMember[] = [
     jabatan: "Sekretaris 2",
     fakultas: "Ilmu Komputer",
     prodi: "Informatika",
-    foto: "",
+    foto: "images/tim/nania.png",
   },
   {
     id: "4",
@@ -2175,7 +2175,7 @@ const KKN_TEAM: KKNMember[] = [
     jabatan: "Bendahara",
     fakultas: "Ekonomi dan Bisnis",
     prodi: "Akuntansi",
-    foto: "",
+    foto: "images/tim/nasywa.png",
   },
   {
     id: "5",
@@ -2183,7 +2183,7 @@ const KKN_TEAM: KKNMember[] = [
     jabatan: "Divisi Acara",
     fakultas: "Ekonomi dan Bisnis",
     prodi: "Manajemen",
-    foto: "",
+    foto: "images/tim/faishal.png",
   },
   {
     id: "6",
@@ -2191,7 +2191,7 @@ const KKN_TEAM: KKNMember[] = [
     jabatan: "Divisi Acara",
     fakultas: "Teknik",
     prodi: "Teknik Elektro",
-    foto: "",
+    foto: "images/tim/thoriq.png",
   },
   {
     id: "7",
@@ -2199,7 +2199,7 @@ const KKN_TEAM: KKNMember[] = [
     jabatan: "Divisi Acara",
     fakultas: "Teknik",
     prodi: "Teknik Industri",
-    foto: "",
+    foto: "images/tim/endi.png",
   },
   {
     id: "8",
@@ -2207,7 +2207,7 @@ const KKN_TEAM: KKNMember[] = [
     jabatan: "Divisi Humas",
     fakultas: "Agama Islam",
     prodi: "Manajemen Pendidikan Islam",
-    foto: "",
+    foto: "images/tim/kayla.JPG",
   },
   {
     id: "9",
@@ -2215,7 +2215,7 @@ const KKN_TEAM: KKNMember[] = [
     jabatan: "Divisi Humas",
     fakultas: "Ilmu Sosial dan Politik",
     prodi: "Ilmu Pemerintahan",
-    foto: "",
+    foto: "images/tim/gita.JPG",
   },
   {
     id: "10",
@@ -2223,7 +2223,7 @@ const KKN_TEAM: KKNMember[] = [
     jabatan: "Divisi Logistik & Konsumsi",
     fakultas: "Ekonomi dan Bisnis",
     prodi: "Manajemen",
-    foto: "",
+    foto: "images/tim/nisa.JPG",
   },
   {
     id: "11",
@@ -2231,7 +2231,7 @@ const KKN_TEAM: KKNMember[] = [
     jabatan: "Divisi Logistik & Konsumsi",
     fakultas: "Teknik",
     prodi: "Teknik Industri",
-    foto: "",
+    foto: "images/tim/yogi.png",
   },
   {
     id: "12",
@@ -2239,7 +2239,7 @@ const KKN_TEAM: KKNMember[] = [
     jabatan: "Divisi PDD",
     fakultas: "Ilmu Sosial dan Politik",
     prodi: "Ilmu Komunikasi",
-    foto: "",
+    foto: "images/tim/endi.png",
   },
   {
     id: "13",
@@ -2247,7 +2247,7 @@ const KKN_TEAM: KKNMember[] = [
     jabatan: "Divisi PDD",
     fakultas: "Ilmu Komputer",
     prodi: "Informatika",
-    foto: "",
+    foto: "images/tim/sulthan.jpeg",
   },
 ];
 
@@ -3087,13 +3087,13 @@ const NEWS = [
   },
   {
     id: 3,
-    title: "Mengajar",
+    title: "Mengajar di Dusun 01",
     date: "6-10 Juli 2026",
     tag: "Pendidikan",
     excerpt:
       "Sebagai bentuk kontribusi dalam mendukung pendidikan di Desa Cibodas, mahasiswa KKN UNSIKA melaksanakan kegiatan pembelajaran bagi anak-anak melalui program Mengajar. Kegiatan ini mencakup pembelajaran umum dan pengajaran mengaji yang dikemas secara edukatif dan menyenangkan. Melalui kegiatan ini, mahasiswa KKN UNSIKA turut berperan dalam mendampingi anak-anak untuk meningkatkan pengetahuan, mengembangkan potensi diri, serta memperkuat pemahaman keagamaan. Program ini diharapkan dapat menjadi salah satu upaya dalam menciptakan lingkungan belajar yang positif dan mendukung tumbuh kembang anak-anak di Desa Cibodas.",
 
-    img: "/images/berita/ngajar.jpeg",
+    img: "/images/berita/mengajar_1.JPG",
   },
   {
     id: 4,

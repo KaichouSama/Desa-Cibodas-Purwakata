@@ -1366,7 +1366,7 @@ export function PetaWilayah() {
 
           {/* SIDEBAR / LIST LOKASI */}
           <div
-            className="lg:col-span-1 rounded-3xl p-4 shadow-md bg-white border border-[#1F4D36]/10 max-h-[480px] overflow-y-auto flex flex-col gap-2 order-2 lg:order-1"
+            className="lg:col-span-1 rounded-3xl p-4 shadow-md bg-white border border-[#1F4D36]/10 max-h-[480px] overflow-y-auto flex flex-col gap-2 order-2 lg:order-2"
           >
             <div className="pb-2 border-b border-gray-100 flex items-center justify-between">
               <h3 className="font-bold text-[#1F4D36] text-sm">Daftar Lokasi ({pins.length})</h3>
@@ -1433,7 +1433,7 @@ export function PetaWilayah() {
 
           {/* AREA PETA */}
           <div
-            className="lg:col-span-2 rounded-3xl overflow-hidden relative shadow-md z-0 order-1 lg:order-2"
+            className="lg:col-span-2 rounded-3xl overflow-hidden relative shadow-md z-0 order-1 lg:order-1"
             style={{
               border: "2px solid rgba(31,77,54,0.12)",
               height: "480px",
@@ -3204,15 +3204,6 @@ const NEWS = [
   },
   {
     id: 5,
-    title: "Survey UMKM",
-    date: "4-6 Juli 2026",
-    tag: "UMKM",
-    excerpt:
-      "Mahasiswa Kuliah Kerja Nyata (KKN) UNSIKA melaksanakan kegiatan survei Usaha Mikro, Kecil, dan Menengah (UMKM) di Desa Cibodas sebagai bagian dari upaya untuk mengenali dan mendata potensi usaha yang dimiliki oleh masyarakat desa. Kegiatan ini dilakukan dengan mengunjungi dan berinteraksi langsung dengan para pelaku UMKM untuk memperoleh informasi mengenai jenis usaha, produk yang dihasilkan, serta kondisi dan potensi pengembangan usaha yang dijalankan. Melalui kegiatan survei ini, mahasiswa KKN UNSIKA dapat memperoleh gambaran yang lebih jelas mengenai potensi ekonomi masyarakat Desa Cibodas. Data dan informasi yang diperoleh diharapkan dapat menjadi salah satu bahan pendukung dalam mengenali potensi UMKM desa serta mendorong pengembangan usaha masyarakat secara lebih optimal. Kegiatan ini juga menjadi sarana bagi mahasiswa KKN UNSIKA untuk membangun komunikasi dan menjalin hubungan yang lebih dekat dengan para pelaku usaha di Desa Cibodas.",
-    img: "/images/berita/umkm.jpeg",
-  },
-  {
-    id: 6,
     title: "Senam",
     date: "5 Juli 2026",
     tag: "Kesehatan",
@@ -3221,7 +3212,7 @@ const NEWS = [
     img: "/images/berita/senam.jpeg",
   },
   {
-    id: 7,
+    id: 6,
     title: "Minggon",
     date: "",
     tag: "Sosial",
@@ -3230,13 +3221,49 @@ const NEWS = [
     img: "/images/berita/minggon.jpeg",
   },
   {
-    id: 8,
+    id: 7,
     title: "Ngosrek",
     date: "Setiap hari selasa dan jumat",
     tag: "Sosial",
     excerpt:
       "Program Ngosrek Desa Cibodas merupakan kegiatan gotong royong kebersihan lingkungan yang dilaksanakan secara rutin setiap hari Selasa dan Jumat. Kegiatan ini melibatkan jajaran Pemerintah Desa Cibodas, lembaga kemasyarakatan, serta seluruh warga di lingkungan RT dan RW. Berfokus pada pembersihan saluran air, jalan lingkungan, dan fasilitas umum, aksi Ngosrek bertujuan untuk menciptakan lingkungan desa yang bersih, sehat, serta asri. Selain untuk mencegah timbulnya sarang penyakit dan genangan air, kegiatan berkala ini juga menjadi sarana efektif dalam membudayakan kembali semangat gotong royong serta mempererat tali silaturahmi antarwarga Desa Cibodas.",
     img: "/images/berita/ngosrek.jpeg",
+  },
+    {
+    id: 8,
+    title: "Survei UMKM Keripik Simanalagi",
+    date: "4 Juli 2026",
+    tag: "UMKM",
+    excerpt:
+      "Dalam rangka mendukung pengembangan potensi ekonomi masyarakat, mahasiswa Kuliah Kerja Nyata (KKN) Universitas Singaperbangsa Karawang (UNSIKA) melaksanakan kegiatan survei ke salah satu pelaku Usaha Mikro, Kecil, dan Menengah (UMKM) di Desa Cibodas, Kecamatan Sukatani, Kabupaten Purwakarta, yaitu UMKM Keripik Simanalagi. Kegiatan survei ini bertujuan untuk mengenal lebih dekat proses produksi, pengemasan, hingga pemasaran produk keripik yang telah menjadi salah satu hasil olahan unggulan masyarakat Desa Cibodas. Mahasiswa juga berdialog langsung dengan pemilik UMKM untuk menggali informasi mengenai potensi usaha, tantangan yang dihadapi, serta peluang pengembangan produk agar mampu menjangkau pasar yang lebih luas. Melalui kegiatan ini, mahasiswa KKN memperoleh pemahaman mengenai pentingnya peran UMKM sebagai penggerak perekonomian desa. Di sisi lain, hasil survei akan menjadi dasar dalam menyusun program kerja yang dapat mendukung pengembangan usaha, baik melalui promosi digital, peningkatan kualitas branding produk, maupun pemberian rekomendasi strategi pemasaran yang lebih efektif. Kegiatan berlangsung dengan penuh antusias dan mendapat sambutan hangat dari pemilik UMKM Keripik Simanalagi. Mahasiswa turut mengapresiasi semangat pelaku usaha dalam mempertahankan kualitas produk lokal yang memiliki cita rasa khas serta berpotensi menjadi salah satu ikon kuliner Desa Cibodas. Melalui kolaborasi antara mahasiswa KKN dan pelaku UMKM, diharapkan potensi usaha lokal di Desa Cibodas dapat terus berkembang, semakin dikenal masyarakat luas, serta mampu memberikan kontribusi positif terhadap peningkatan perekonomian dan kesejahteraan masyarakat desa.",
+    img: "/images/berita/simanalagi.JPG",
+  },
+  {
+    id: 9,
+    title: "Survei UMKM Peyeum Ibu Haryati",
+    date: "4 Juli 2026",
+    tag: "UMKM",
+    excerpt:
+      "Sebagai upaya mendukung pemberdayaan ekonomi masyarakat desa, mahasiswa Kuliah Kerja Nyata (KKN) Universitas Singaperbangsa Karawang (UNSIKA) melaksanakan kegiatan survei ke UMKM Peyeum milik Ibu Haryati yang berlokasi di Desa Cibodas, Kecamatan Sukatani, Kabupaten Purwakarta. Kegiatan survei ini bertujuan untuk mengenal secara langsung proses produksi peyeum, mulai dari pemilihan bahan baku, proses fermentasi, hingga pengemasan produk. Selain itu, mahasiswa juga melakukan diskusi bersama Ibu Haryati mengenai perjalanan usaha, strategi pemasaran yang telah diterapkan, serta berbagai tantangan yang dihadapi dalam mengembangkan usahanya. Melalui kegiatan ini, mahasiswa KKN memperoleh wawasan mengenai potensi besar UMKM berbasis pangan lokal sebagai salah satu penggerak perekonomian masyarakat Desa Cibodas. Informasi yang diperoleh dari hasil survei akan menjadi dasar dalam penyusunan program pendampingan yang berfokus pada penguatan promosi digital, peningkatan branding produk, serta perluasan jangkauan pemasaran agar produk peyeum dapat semakin dikenal oleh masyarakat yang lebih luas. Kegiatan berlangsung dengan suasana yang hangat dan penuh kekeluargaan. Mahasiswa KKN disambut dengan baik oleh Ibu Haryati beserta keluarga, yang dengan terbuka berbagi pengalaman dan proses pengembangan usahanya. Semangat pelaku UMKM dalam mempertahankan kualitas produk menjadi inspirasi bagi mahasiswa untuk terus mendukung kemajuan usaha lokal. Melalui sinergi antara mahasiswa KKN UNSIKA dan pelaku UMKM, diharapkan UMKM Peyeum Ibu Haryati dapat terus berkembang, meningkatkan daya saing produk lokal, serta memberikan kontribusi nyata terhadap pertumbuhan ekonomi dan kesejahteraan masyarakat Desa Cibodas, Kecamatan Sukatani, Kabupaten Purwakarta.",
+    img: "/images/berita/peyem_haryati.JPG",
+  },
+    {
+    id: 10,
+    title: "Survei UMKM Peyeum Haji Bajang",
+    date: "4 Juli 2026",
+    tag: "UMKM",
+    excerpt:
+      "Mahasiswa Kuliah Kerja Nyata (KKN) Universitas Singaperbangsa Karawang (UNSIKA) melaksanakan kegiatan survei ke UMKM Peyeum Haji Bajang sebagai salah satu bentuk dukungan terhadap pengembangan usaha mikro di Desa Cibodas, Kecamatan Sukatani, Kabupaten Purwakarta. Kegiatan ini merupakan bagian dari program kerja mahasiswa dalam mengidentifikasi potensi ekonomi lokal yang dapat dikembangkan melalui inovasi dan pendampingan. Dalam kunjungan tersebut, mahasiswa berkesempatan mengamati secara langsung proses produksi peyeum, mulai dari pemilihan bahan baku singkong, proses fermentasi, hingga tahapan pengemasan produk. Selain itu, mahasiswa juga berdiskusi bersama pemilik usaha mengenai perjalanan UMKM, strategi pemasaran yang telah dilakukan, serta peluang pengembangan usaha agar mampu menjangkau pasar yang lebih luas. Survei ini menjadi langkah awal bagi mahasiswa KKN dalam menyusun program pendampingan yang sesuai dengan kebutuhan pelaku UMKM. Hasil observasi diharapkan dapat menjadi dasar dalam memberikan kontribusi berupa penguatan branding produk, pemanfaatan media digital sebagai sarana promosi, serta rekomendasi strategi pemasaran yang dapat meningkatkan daya saing UMKM di era digital. Kegiatan berlangsung dengan penuh keakraban dan mendapat sambutan hangat dari Haji Bajang beserta keluarga. Melalui sesi diskusi dan berbagi pengalaman, mahasiswa memperoleh banyak wawasan mengenai pentingnya menjaga kualitas produk serta mempertahankan kepercayaan konsumen sebagai kunci keberlangsungan usaha. Melalui sinergi antara mahasiswa KKN UNSIKA dan pelaku UMKM, diharapkan UMKM Peyeum Haji Bajang dapat terus berkembang, semakin dikenal oleh masyarakat luas, serta menjadi salah satu produk unggulan yang mampu mendukung pertumbuhan ekonomi dan meningkatkan kesejahteraan masyarakat Desa Cibodas, Kecamatan Sukatani, Kabupaten Purwakarta",
+    img: "/images/berita/peyem_bajang.JPG",
+  },
+      {
+    id: 11,
+    title: "Survei UMKM Gaplek Ngabret",
+    date: "21 Juli 2026",
+    tag: "UMKM",
+    excerpt:
+      "Dalam rangka mendukung pengembangan potensi ekonomi lokal, mahasiswa Kuliah Kerja Nyata (KKN) Universitas Singaperbangsa Karawang (UNSIKA) melaksanakan kegiatan survei ke salah satu Usaha Mikro, Kecil, dan Menengah (UMKM) unggulan Desa Cibodas, yaitu UMKM Gaplek Ngabret. Kegiatan survei ini bertujuan untuk mengenal lebih dekat proses produksi, pengelolaan usaha, serta potensi pengembangan produk lokal yang dimiliki oleh UMKM tersebut. Selama kegiatan berlangsung, mahasiswa melakukan observasi langsung terhadap proses penjemuran bahan baku gaplek, berdiskusi dengan pemilik usaha mengenai alur produksi, hingga mengidentifikasi berbagai tantangan yang dihadapi dalam menjalankan usaha. Melalui kegiatan ini, mahasiswa memperoleh pemahaman mengenai bagaimana Gaplek Ngabret diproduksi sebagai salah satu produk olahan khas yang memiliki nilai ekonomi bagi masyarakat Desa Cibodas. Selain itu, survei ini juga menjadi langkah awal dalam menyusun program kerja yang dapat mendukung peningkatan kualitas promosi, pemasaran, serta pengembangan UMKM berbasis digital. Koordinator KKN menyampaikan bahwa kegiatan survei merupakan bagian dari upaya pemetaan potensi desa sehingga program kerja yang akan dilaksanakan benar-benar sesuai dengan kebutuhan masyarakat. Dengan adanya kolaborasi antara mahasiswa KKN UNSIKA dan pelaku UMKM, diharapkan Gaplek Ngabret dapat semakin dikenal oleh masyarakat luas serta mampu meningkatkan daya saing produk lokal Desa Cibodas, Kecamatan Sukatani, Kabupaten Purwakarta",
+    img: "/images/berita/gaplek.jpeg",
   },
 ];
 
@@ -3731,18 +3758,18 @@ function KontakFooter() {
                       Icon: MapPin,
                       text: "Desa Cibodas, Kecamatan Sukatani, Kabupaten Purwakarta, Jawa Barat 41167",
                     },
-                    {
-                      Icon: Phone,
-                      text: "+62 [Nomor Telepon Kantor Desa]",
-                    },
+                    // {
+                    //   Icon: Phone,
+                    //   text: "+62 [Nomor Telepon Kantor Desa]",
+                    // },
                     {
                       Icon: Mail,
                       text: "desacibodas@purwakartakab.go.id",
                     },
-                    {
-                      Icon: MessageCircle,
-                      text: "WhatsApp: +62 [Nomor WA Desa]",
-                    },
+                    // {
+                    //   Icon: MessageCircle,
+                    //   text: "WhatsApp: +62 [Nomor WA Desa]",
+                    // },
                   ].map(({ Icon, text }) => (
                     <div
                       key={text}

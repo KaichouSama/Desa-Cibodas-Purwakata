@@ -2907,12 +2907,12 @@ function WisataPotensi() {
                   </p>
                 </div>
                 <button
-                  onClick={() =>
-                    document
-                      .querySelector("#kontak")
-                      ?.scrollIntoView({ behavior: "smooth" })
-                  }
-                  className="w-full py-3 rounded-xl font-semibold text-sm transition-all hover:opacity-90 active:scale-95"
+                  onClick={() => {
+                    const nomorWa = "6285959672424"; // Ganti dengan nomor WA tujuan (Gunakan awalan 62, bukan 0)
+                    const pesan = encodeURIComponent("Halo, saya ingin merencanakan kunjungan ke Hidden Valley Hills di Desa Cibodas.");
+                    window.open(`https://wa.me/${nomorWa}?text=${pesan}`, "_blank");
+                  }}
+                  className="w-full py-3 rounded-xl font-semibold text-sm transition-all hover:opacity-90 active:scale-95 flex items-center justify-center gap-2 shadow-sm"
                   style={{ backgroundColor: "#1F4D36", color: "#FAF6EC" }}
                 >
                   Rencanakan Kunjungan →
@@ -3229,7 +3229,7 @@ const NEWS = [
       "Program Ngosrek Desa Cibodas merupakan kegiatan gotong royong kebersihan lingkungan yang dilaksanakan secara rutin setiap hari Selasa dan Jumat. Kegiatan ini melibatkan jajaran Pemerintah Desa Cibodas, lembaga kemasyarakatan, serta seluruh warga di lingkungan RT dan RW. Berfokus pada pembersihan saluran air, jalan lingkungan, dan fasilitas umum, aksi Ngosrek bertujuan untuk menciptakan lingkungan desa yang bersih, sehat, serta asri. Selain untuk mencegah timbulnya sarang penyakit dan genangan air, kegiatan berkala ini juga menjadi sarana efektif dalam membudayakan kembali semangat gotong royong serta mempererat tali silaturahmi antarwarga Desa Cibodas.",
     img: "/images/berita/ngosrek.jpeg",
   },
-    {
+  {
     id: 8,
     title: "Survei UMKM Keripik Simanalagi",
     date: "4 Juli 2026",
@@ -3247,7 +3247,7 @@ const NEWS = [
       "Sebagai upaya mendukung pemberdayaan ekonomi masyarakat desa, mahasiswa Kuliah Kerja Nyata (KKN) Universitas Singaperbangsa Karawang (UNSIKA) melaksanakan kegiatan survei ke UMKM Peyeum milik Ibu Haryati yang berlokasi di Desa Cibodas, Kecamatan Sukatani, Kabupaten Purwakarta. Kegiatan survei ini bertujuan untuk mengenal secara langsung proses produksi peyeum, mulai dari pemilihan bahan baku, proses fermentasi, hingga pengemasan produk. Selain itu, mahasiswa juga melakukan diskusi bersama Ibu Haryati mengenai perjalanan usaha, strategi pemasaran yang telah diterapkan, serta berbagai tantangan yang dihadapi dalam mengembangkan usahanya. Melalui kegiatan ini, mahasiswa KKN memperoleh wawasan mengenai potensi besar UMKM berbasis pangan lokal sebagai salah satu penggerak perekonomian masyarakat Desa Cibodas. Informasi yang diperoleh dari hasil survei akan menjadi dasar dalam penyusunan program pendampingan yang berfokus pada penguatan promosi digital, peningkatan branding produk, serta perluasan jangkauan pemasaran agar produk peyeum dapat semakin dikenal oleh masyarakat yang lebih luas. Kegiatan berlangsung dengan suasana yang hangat dan penuh kekeluargaan. Mahasiswa KKN disambut dengan baik oleh Ibu Haryati beserta keluarga, yang dengan terbuka berbagi pengalaman dan proses pengembangan usahanya. Semangat pelaku UMKM dalam mempertahankan kualitas produk menjadi inspirasi bagi mahasiswa untuk terus mendukung kemajuan usaha lokal. Melalui sinergi antara mahasiswa KKN UNSIKA dan pelaku UMKM, diharapkan UMKM Peyeum Ibu Haryati dapat terus berkembang, meningkatkan daya saing produk lokal, serta memberikan kontribusi nyata terhadap pertumbuhan ekonomi dan kesejahteraan masyarakat Desa Cibodas, Kecamatan Sukatani, Kabupaten Purwakarta.",
     img: "/images/berita/peyem_haryati.JPG",
   },
-    {
+  {
     id: 10,
     title: "Survei UMKM Peyeum Haji Bajang",
     date: "4 Juli 2026",
@@ -3256,7 +3256,7 @@ const NEWS = [
       "Mahasiswa Kuliah Kerja Nyata (KKN) Universitas Singaperbangsa Karawang (UNSIKA) melaksanakan kegiatan survei ke UMKM Peyeum Haji Bajang sebagai salah satu bentuk dukungan terhadap pengembangan usaha mikro di Desa Cibodas, Kecamatan Sukatani, Kabupaten Purwakarta. Kegiatan ini merupakan bagian dari program kerja mahasiswa dalam mengidentifikasi potensi ekonomi lokal yang dapat dikembangkan melalui inovasi dan pendampingan. Dalam kunjungan tersebut, mahasiswa berkesempatan mengamati secara langsung proses produksi peyeum, mulai dari pemilihan bahan baku singkong, proses fermentasi, hingga tahapan pengemasan produk. Selain itu, mahasiswa juga berdiskusi bersama pemilik usaha mengenai perjalanan UMKM, strategi pemasaran yang telah dilakukan, serta peluang pengembangan usaha agar mampu menjangkau pasar yang lebih luas. Survei ini menjadi langkah awal bagi mahasiswa KKN dalam menyusun program pendampingan yang sesuai dengan kebutuhan pelaku UMKM. Hasil observasi diharapkan dapat menjadi dasar dalam memberikan kontribusi berupa penguatan branding produk, pemanfaatan media digital sebagai sarana promosi, serta rekomendasi strategi pemasaran yang dapat meningkatkan daya saing UMKM di era digital. Kegiatan berlangsung dengan penuh keakraban dan mendapat sambutan hangat dari Haji Bajang beserta keluarga. Melalui sesi diskusi dan berbagi pengalaman, mahasiswa memperoleh banyak wawasan mengenai pentingnya menjaga kualitas produk serta mempertahankan kepercayaan konsumen sebagai kunci keberlangsungan usaha. Melalui sinergi antara mahasiswa KKN UNSIKA dan pelaku UMKM, diharapkan UMKM Peyeum Haji Bajang dapat terus berkembang, semakin dikenal oleh masyarakat luas, serta menjadi salah satu produk unggulan yang mampu mendukung pertumbuhan ekonomi dan meningkatkan kesejahteraan masyarakat Desa Cibodas, Kecamatan Sukatani, Kabupaten Purwakarta",
     img: "/images/berita/peyem_bajang.JPG",
   },
-      {
+  {
     id: 11,
     title: "Survei UMKM Gaplek Ngabret",
     date: "21 Juli 2026",
@@ -3994,7 +3994,6 @@ function KontakFooter() {
     </>
   );
 }
-
 
 
 

@@ -2386,9 +2386,9 @@ export function ProfilTimKKN() {
   // 1. Tambahkan state ini di dalam fungsi komponen (misal: function App() { ... })
   const [activeMediaType, setActiveMediaType] = useState<"photo" | "video">("photo");
 
-// Link Youtube Embed dengan autoplay
+  // Link Youtube Embed dengan autoplay
   const AFTER_MOVIE_YOUTUBE_URL = "https://www.youtube.com/embed/w3-KvrbuTLA?autoplay=1";
-  
+
   // GANTI LINK FOTO DI BAWAH INI DENGAN FOTO BARENG-BAREG KAMU
   const FOTO_BERSAMA_URL = "/images/tim/tim.jpeg";
 
@@ -2449,18 +2449,18 @@ export function ProfilTimKKN() {
                 </>
               )}
 
-{/* TAMPILAN 2: VIDEO AFTER MOVIE (YOUTUBE EMBED) */}
-{activeMediaType === "video" && (
-  <div className="relative z-10 w-full h-full flex items-center justify-center bg-black">
-    <iframe
-      src={AFTER_MOVIE_YOUTUBE_URL}
-      title="After Movie KKN Desa Cibodas"
-      className="w-full h-full border-0"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-      allowFullScreen
-    />
-  </div>
-)}
+              {/* TAMPILAN 2: VIDEO AFTER MOVIE (YOUTUBE EMBED) */}
+              {activeMediaType === "video" && (
+                <div className="relative z-10 w-full h-full flex items-center justify-center bg-black">
+                  <iframe
+                    src={AFTER_MOVIE_YOUTUBE_URL}
+                    title="After Movie KKN Desa Cibodas"
+                    className="w-full h-full border-0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                  />
+                </div>
+              )}
 
               {/* ─── HEADER BAR DENGAN JUSTIFY-BETWEEN (Mencegah Tabrakan) ─── */}
               <div className="absolute top-2.5 inset-x-2.5 sm:top-4 sm:inset-x-4 z-30 flex items-center justify-between gap-2 pointer-events-none">
@@ -2485,8 +2485,8 @@ export function ProfilTimKKN() {
                   <button
                     onClick={() => setActiveMediaType("photo")}
                     className={`flex items-center gap-1 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-semibold transition-all duration-300 ${activeMediaType === "photo"
-                        ? "bg-[#FAF6EC] text-[#1F4D36] shadow-sm"
-                        : "text-gray-300 hover:text-white"
+                      ? "bg-[#FAF6EC] text-[#1F4D36] shadow-sm"
+                      : "text-gray-300 hover:text-white"
                       }`}
                   >
                     <ImageIcon size={12} className="sm:w-3.5 sm:h-3.5" />
@@ -2495,8 +2495,8 @@ export function ProfilTimKKN() {
                   <button
                     onClick={() => setActiveMediaType("video")}
                     className={`flex items-center gap-1 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-semibold transition-all duration-300 ${activeMediaType === "video"
-                        ? "bg-[#B5652E] text-white shadow-sm"
-                        : "text-gray-300 hover:text-white"
+                      ? "bg-[#B5652E] text-white shadow-sm"
+                      : "text-gray-300 hover:text-white"
                       }`}
                   >
                     <Play size={12} className="sm:w-3.5 sm:h-3.5 fill-current" />
@@ -3270,7 +3270,7 @@ const NEWS = [
   {
     id: 6,
     title: "Minggon",
-    date: "20 Juli 2026",
+    date: "22 Juli 2026",
     tag: "Musyawarah",
     excerpt:
       "Rapat Minggon Desa Cibodas adalah wadah komunikasi dan evaluasi berkala yang melibatkan Pemerintah Desa Cibodas beserta seluruh elemen kelembagaan desa, termasuk unsur Babinsa, Bhabinkamtibmas, serta para Ketua RT dan RW. Melalui kegiatan ini, Pemerintah Desa Cibodas meninjau ketercapaian program kerja, mengevaluasi efektivitas pelayanan warga, serta mengidentifikasi isu-isu sosial, keamanan, dan kebersihan lingkungan yang berkembang di masyarakat. Rapat ini menjadi sarana krusial untuk memastikan setiap kebijakan desa berjalan transparan, terarah, dan menjawab kebutuhan warga Desa Cibodas.",
@@ -3320,6 +3320,15 @@ const NEWS = [
     excerpt:
       "Dalam rangka mendukung pengembangan potensi ekonomi lokal, mahasiswa Kuliah Kerja Nyata (KKN) Universitas Singaperbangsa Karawang (UNSIKA) melaksanakan kegiatan survei ke salah satu Usaha Mikro, Kecil, dan Menengah (UMKM) unggulan Desa Cibodas, yaitu UMKM Gaplek Ngabret. Kegiatan survei ini bertujuan untuk mengenal lebih dekat proses produksi, pengelolaan usaha, serta potensi pengembangan produk lokal yang dimiliki oleh UMKM tersebut. Selama kegiatan berlangsung, mahasiswa melakukan observasi langsung terhadap proses penjemuran bahan baku gaplek, berdiskusi dengan pemilik usaha mengenai alur produksi, hingga mengidentifikasi berbagai tantangan yang dihadapi dalam menjalankan usaha. Melalui kegiatan ini, mahasiswa memperoleh pemahaman mengenai bagaimana Gaplek Ngabret diproduksi sebagai salah satu produk olahan khas yang memiliki nilai ekonomi bagi masyarakat Desa Cibodas. Selain itu, survei ini juga menjadi langkah awal dalam menyusun program kerja yang dapat mendukung peningkatan kualitas promosi, pemasaran, serta pengembangan UMKM berbasis digital. Koordinator KKN menyampaikan bahwa kegiatan survei merupakan bagian dari upaya pemetaan potensi desa sehingga program kerja yang akan dilaksanakan benar-benar sesuai dengan kebutuhan masyarakat. Dengan adanya kolaborasi antara mahasiswa KKN UNSIKA dan pelaku UMKM, diharapkan Gaplek Ngabret dapat semakin dikenal oleh masyarakat luas serta mampu meningkatkan daya saing produk lokal Desa Cibodas, Kecamatan Sukatani, Kabupaten Purwakarta",
     img: "/images/berita/gaplek.jpeg",
+  },
+  {
+    id: 12,
+    title: "Sosialisasi Pengembangan UMKM",
+    date: "25 Juli 2026",
+    tag: "Edukasi",
+    excerpt:
+      "Mahasiswa Kuliah Kerja Nyata (KKN) Universitas Singaperbangsa Karawang (UNSIKA) menggelar kegiatan Sosialisasi Pengembangan Usaha Mikro, Kecil, dan Menengah (UMKM) di Desa Cibodas, Kecamatan Sukatani, Kabupaten Purwakarta. Kegiatan ini merupakan salah satu program kerja yang bertujuan untuk meningkatkan pengetahuan dan kapasitas para pelaku UMKM dalam mengembangkan usaha di tengah perkembangan teknologi dan persaingan pasar. Sosialisasi dihadiri oleh para pelaku UMKM, aparatur desa, serta masyarakat Desa Cibodas yang memiliki minat untuk mengembangkan usaha. Dalam kegiatan ini, peserta memperoleh berbagai materi mengenai pentingnya inovasi produk, peningkatan kualitas kemasan, strategi pemasaran, serta pemanfaatan media digital sebagai sarana promosi untuk memperluas jangkauan pasar. Melalui sesi penyampaian materi dan diskusi interaktif, peserta diberikan kesempatan untuk berbagi pengalaman, menyampaikan kendala yang dihadapi dalam menjalankan usaha, serta memperoleh masukan mengenai langkah-langkah yang dapat diterapkan untuk meningkatkan daya saing produk lokal. Antusiasme peserta terlihat dari aktifnya diskusi dan berbagai pertanyaan yang disampaikan selama kegiatan berlangsung. Mahasiswa KKN UNSIKA berharap kegiatan ini dapat memberikan manfaat nyata bagi para pelaku UMKM di Desa Cibodas, sehingga mampu mendorong lahirnya inovasi, meningkatkan nilai tambah produk, serta memperkuat keberadaan UMKM sebagai salah satu penggerak perekonomian desa. Melalui kolaborasi antara mahasiswa, pemerintah desa, dan masyarakat, diharapkan UMKM di Desa Cibodas dapat terus berkembang, memiliki daya saing yang lebih baik, serta mampu memberikan kontribusi positif terhadap peningkatan kesejahteraan masyarakat dan pertumbuhan ekonomi desa secara berkelanjutan.",
+    img: "/images/berita/sumkm.jpg",
   },
 ];
 
@@ -3551,28 +3560,76 @@ function Berita() {
   );
 }
 
-// ─── GALERI ───────────────────────────────────────────────────────────────────
+// ─── GALERI KKN ──────────────────────────────────────────────────────────────
 
-const GALLERY = [
-  { id: 1, img: IMG.hero, tab: "Wisata", alt: "Pemandangan bukit hijau Desa Cibodas yang menakjubkan" },
-  { id: 2, img: IMG.villageLake, tab: "Wisata", alt: "Danau dan desa di perbukitan Cibodas" },
-  { id: 3, img: IMG.whiteBuilding, tab: "Wisata", alt: "Bangunan bergaya Eropa di Hidden Valley Hills" },
-  { id: 4, img: IMG.communityGroup, tab: "Kegiatan", alt: "Warga Desa Cibodas dalam kegiatan bersama" },
-  { id: 5, img: IMG.communityWomen, tab: "Kegiatan", alt: "Ibu-ibu warga Desa Cibodas berkumpul" },
-  { id: 6, img: IMG.riceTerraces, tab: "Alam", alt: "Sawah berundak di kawasan Desa Cibodas" },
-  { id: 7, img: IMG.aerialView, tab: "Alam", alt: "Pemandangan aerial kawasan Desa Cibodas" },
-  { id: 8, img: IMG.mountainStairs, tab: "Wisata", alt: "Tangga batu menuju area wisata" },
-  { id: 9, img: IMG.greenPond, tab: "Alam", alt: "Kolam dan taman hijau di kawasan wisata" },
+const GALLERY_KKN = [
+  { id: 1, img: "/images/galeri/gotong_royong.jpeg", tab: "Kebersihan" },
+  { id: 2, img: "/images/galeri/sosialisasi_sampah.jpeg", tab: "Edukasi" },
+  { id: 3, img: "/images/galeri/mengajar_1.JPG", tab: "Pendidikan" },
+  { id: 4, img: "/images/galeri/nobar.jpeg", tab: "Hiburan" },
+  { id: 5, img: "/images/galeri/senam.jpeg", tab: "Olahraga" },
+  { id: 6, img: "/images/galeri/minggon.jpeg", tab: "Musyawarah" },
+  { id: 7, img: "/images/galeri/simanalagi.JPG", tab: "UMKM" },
+  { id: 8, img: "/images/galeri/peyem_haryati.JPG", tab: "UMKM" },
+  { id: 9, img: "/images/galeri/peyem_bajang.JPG", tab: "UMKM" },
+  { id: 10, img: "/images/galeri/ngosrek.jpeg", tab: "Kebersihan" },
+  { id: 11, img: "/images/galeri/posyandu.JPG", tab: "Kesehatan" },
+  { id: 12, img: "/images/galeri/sumkm.jpg", tab: "Edukasi" },
+  { id: 13, img: "/images/galeri/gaplek.jpeg", tab: "UMKM" },
+  { id: 14, img: "/images/galeri/1.JPG", tab: "Kebersamaan" },
+  { id: 15, img: "/images/galeri/2.JPG", tab: "Kebersamaan" },
+  { id: 16, img: "/images/galeri/3.JPG", tab: "Kebersamaan" },
+  { id: 17, img: "/images/galeri/4.JPG", tab: "Kebersamaan" },
+  { id: 18, img: "/images/galeri/5.JPG", tab: "Kebersamaan" },
+  { id: 19, img: "/images/galeri/6.JPG", tab: "Kebersamaan" },
+  { id: 20, img: "/images/galeri/7.JPG", tab: "Kebersamaan" },
+  { id: 21, img: "/images/galeri/8.JPG", tab: "UMKM" },
+  { id: 22, img: "/images/galeri/9.JPG", tab: "UMKM" },
+  { id: 23, img: "/images/galeri/10.JPG", tab: "Kebersamaan" },
+  { id: 24, img: "/images/galeri/11.JPG", tab: "Kebersamaan" },
+  { id: 25, img: "/images/galeri/12.JPG", tab: "Kebersamaan" },
+  { id: 26, img: "/images/galeri/13.JPG", tab: "Kebersamaan" },
+  { id: 27, img: "/images/galeri/14.JPG", tab: "Kebersamaan" },
+  { id: 28, img: "/images/galeri/15.JPG", tab: "Kebersamaan" },
 ];
 
 function Galeri() {
   const [activeTab, setActiveTab] = useState("Semua");
   const [lightbox, setLightbox] = useState<number | null>(null);
-  const tabs = ["Semua", "Wisata", "Kegiatan", "Alam"];
+
+  const INITIAL_COUNT = 6;
+  const [visibleCount, setVisibleCount] = useState<number>(INITIAL_COUNT);
+
+  const tabs = [
+    "Semua",
+    "Kebersihan",
+    "Kesehatan",
+    "Edukasi",
+    "Pendidikan",
+    "Hiburan",
+    "Olahraga",
+    "Musyawarah",
+    "UMKM",
+    "Kebersamaan",
+  ];
+
+  const handleTabChange = (tab: string) => {
+    setActiveTab(tab);
+    setVisibleCount(INITIAL_COUNT);
+  };
+
+  // 💡 Fungsi untuk memperkecil tampilan dan scroll halus balik ke bagian atas galeri
+  const handleShowLess = () => {
+    setVisibleCount(INITIAL_COUNT);
+    document.getElementById("galeri")?.scrollIntoView({ behavior: "smooth" });
+  };
+
   const filtered =
     activeTab === "Semua"
-      ? GALLERY
-      : GALLERY.filter((g) => g.tab === activeTab);
+      ? GALLERY_KKN
+      : GALLERY_KKN.filter((g) => g.tab === activeTab);
+
+  const displayedGallery = filtered.slice(0, visibleCount);
 
   const nav = (dir: number) => {
     if (lightbox === null) return;
@@ -3593,23 +3650,26 @@ function Galeri() {
       <div className="max-w-6xl mx-auto">
         <Reveal>
           <SectionTitle
-            badge="Galeri"
-            title="Momen Desa Cibodas"
-            subtitle="Foto kegiatan warga, keindahan alam, dan destinasi wisata Desa Cibodas."
+            badge="Dokumentasi KKN"
+            title="Galeri Kenangan KKN"
+            subtitle="Potret momen pengabdian, program kerja, dan kebersamaan mahasiswa KKN UNSIKA di Desa Cibodas."
           />
         </Reveal>
 
         <Reveal delay={0.04}>
-          <div className="flex justify-center gap-2 mb-8">
+          <div className="flex flex-wrap justify-center gap-2 mb-8">
             {tabs.map((t) => (
               <button
                 key={t}
-                onClick={() => setActiveTab(t)}
-                className="px-4 py-2 rounded-full text-sm font-medium transition-all duration-200"
+                onClick={() => handleTabChange(t)}
+                className="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200"
                 style={{
                   backgroundColor: activeTab === t ? "#1F4D36" : "#fff",
                   color: activeTab === t ? "#FAF6EC" : "#232B24",
-                  border: `1px solid ${activeTab === t ? "#1F4D36" : "rgba(31,77,54,0.15)"}`,
+                  border: `1px solid ${activeTab === t ? "#1F4D36" : "rgba(31,77,54,0.15)"
+                    }`,
+                  boxShadow:
+                    activeTab === t ? "0 4px 12px rgba(31,77,54,0.2)" : "none",
                 }}
               >
                 {t}
@@ -3619,71 +3679,115 @@ function Galeri() {
         </Reveal>
 
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-          {filtered.map((item, i) => (
-            <Reveal key={item.id} delay={i * 0.04}>
+          {displayedGallery.map((item, i) => (
+            <Reveal key={item.id} delay={i * 0.03}>
               <button
-                className="w-full rounded-2xl overflow-hidden group relative aspect-square transition-all duration-300 hover:shadow-xl hover:-translate-y-1"
-                style={{ backgroundColor: "#7ba88a" }}
+                className="w-full rounded-2xl overflow-hidden group relative aspect-square transition-all duration-300 hover:shadow-xl hover:-translate-y-1 focus:outline-none"
+                style={{ backgroundColor: "#1F4D36" }}
                 onClick={() => setLightbox(item.id)}
-                aria-label={`Lihat foto: ${item.alt}`}
               >
                 <img
                   src={item.img}
-                  alt={item.alt}
+                  alt="Dokumentasi KKN"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <div
-                  className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                  style={{ backgroundColor: "rgba(31,77,54,0.45)" }}
+                  className="absolute inset-0 flex flex-col items-center justify-center p-3 text-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                  style={{ backgroundColor: "rgba(31,77,54,0.75)" }}
                 >
-                  <Search size={28} color="#FAF6EC" />
+                  <Search size={26} color="#FAF6EC" className="mb-2" />
+                  <span className="text-white text-xs font-medium px-2">
+                    {item.tab}
+                  </span>
                 </div>
               </button>
             </Reveal>
           ))}
         </div>
+
+        {/* 💡 Aksi Tombol */}
+        {filtered.length > INITIAL_COUNT && (
+          <div className="mt-10 flex flex-wrap justify-center gap-3">
+            {visibleCount < filtered.length && (
+              <button
+                onClick={() => setVisibleCount((prev) => prev + 9)}
+                className="px-6 py-3 rounded-full text-sm font-semibold transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5 active:scale-95"
+                style={{
+                  backgroundColor: "#1F4D36",
+                  color: "#FAF6EC",
+                }}
+              >
+                Tampilkan Lebih Banyak ({filtered.length - visibleCount} Lagi)
+              </button>
+            )}
+
+            {visibleCount > INITIAL_COUNT && (
+              <button
+                onClick={handleShowLess}
+                className="px-6 py-3 rounded-full text-sm font-semibold transition-all duration-300 border hover:bg-white/50 active:scale-95"
+                style={{
+                  borderColor: "#1F4D36",
+                  color: "#1F4D36",
+                }}
+              >
+                Tampilkan Lebih Sedikit
+              </button>
+            )}
+          </div>
+        )}
       </div>
 
+      {/* Lightbox Modal */}
       {lightbox !== null && lightboxItem && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/92"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/92 backdrop-blur-xs p-4"
           onClick={() => setLightbox(null)}
         >
           <button
             onClick={() => setLightbox(null)}
-            className="absolute top-4 right-4 text-white opacity-70 hover:opacity-100 transition-opacity"
+            className="absolute top-4 right-4 text-white opacity-70 hover:opacity-100 transition-opacity p-2 rounded-full bg-white/10"
             aria-label="Tutup galeri"
           >
-            <X size={28} />
+            <X size={24} />
           </button>
+
           <button
-            onClick={(e) => { e.stopPropagation(); nav(-1); }}
-            className="absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full flex items-center justify-center text-white transition-colors hover:bg-white/15"
-            style={{ backgroundColor: "rgba(255,255,255,0.1)" }}
+            onClick={(e) => {
+              e.stopPropagation();
+              nav(-1);
+            }}
+            className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center text-white transition-colors hover:bg-white/20 z-10"
+            style={{ backgroundColor: "rgba(255,255,255,0.15)" }}
             aria-label="Foto sebelumnya"
           >
             <ChevronLeft size={24} />
           </button>
-          <img
-            src={lightboxItem.img.replace("w=800&h=600", "w=1200&h=800")}
-            alt={lightboxItem.alt}
-            className="max-h-[82vh] max-w-[88vw] object-contain rounded-xl"
+
+          <div
+            className="max-h-[80vh] max-w-[90vw] flex flex-col items-center justify-center"
             onClick={(e) => e.stopPropagation()}
-          />
+          >
+            <img
+              src={lightboxItem.img}
+              alt="Dokumentasi KKN"
+              className="max-h-[75vh] max-w-[90vw] object-contain rounded-xl shadow-2xl"
+            />
+            <p className="mt-3 text-xs sm:text-sm text-center font-medium text-gray-200 bg-black/50 px-4 py-1.5 rounded-full backdrop-blur-md">
+              {lightboxItem.tab}
+            </p>
+          </div>
+
           <button
-            onClick={(e) => { e.stopPropagation(); nav(1); }}
-            className="absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full flex items-center justify-center text-white transition-colors hover:bg-white/15"
-            style={{ backgroundColor: "rgba(255,255,255,0.1)" }}
+            onClick={(e) => {
+              e.stopPropagation();
+              nav(1);
+            }}
+            className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center text-white transition-colors hover:bg-white/20 z-10"
+            style={{ backgroundColor: "rgba(255,255,255,0.15)" }}
             aria-label="Foto selanjutnya"
           >
             <ChevronRight size={24} />
           </button>
-          <p
-            className="absolute bottom-4 left-1/2 -translate-x-1/2 text-xs text-center px-4"
-            style={{ color: "rgba(255,255,255,0.5)" }}
-          >
-            {lightboxItem.alt}
-          </p>
         </div>
       )}
     </section>

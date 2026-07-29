@@ -3054,89 +3054,86 @@ function WisataPotensi() {
 
 // ─── UMKM & BUMDes ────────────────────────────────────────────────────────────
 
-const CATS = ["Semua", "Kebutuhan Rumah Tangga", "Peternakan", "Makanan & Minuman", "Kerajinan Lokal"];
+const CATS = [
+  "Semua", 
+  "Peuyeum & Olahan Singkong", 
+  "Camilan & Keripik", 
+  "Hasil Peternakan", 
+  "Perkakas & Alat Kerja"
+];
 
 const PRODUCTS = [
-  { 
-    id: 1, 
-    name: "Telur Ayam Segar BUMDes", 
-    cat: "Peternakan", 
-    price: "Rp 25.000/kg", 
-    phone: "6283816162737", // Nomor Pengelola Telur Ayam BUMDes
+  {
+    id: 1,
+    name: "Telur Ayam Segar BUMDes",
+    cat: "Hasil Peternakan",
+    price: "Rp 25.000/kg",
+    phone: "6283816162737",
     hasWhatsapp: true,
-    img: IMG.greenMountain 
+    img: "images/produk/telur-ayam.jpg",
   },
-  { 
-    id: 2, 
-    name: "Keripik Simanalagi", 
-    cat: "Kerajinan Lokal", 
-    price: "Rp 25.000 – Rp 150.000", 
-    phone: "6285211150500", 
+  {
+    id: 2,
+    name: "Keripik Simanalagi",
+    cat: "Camilan & Keripik",
+    price: "Rp 5.000 – Rp 15.000",
+    phone: "6285211150500",
     hasWhatsapp: true,
-    img: IMG.communityWomen 
+    img: "images/produk/simanalagi.jpg",
   },
-  { 
-    id: 3, 
-    name: "Peyeum Ibu Haryati", 
-    cat: "Makanan & Minuman", 
-    price: "Rp 18.000/kg", 
-    phone: "085780027631", 
-    hasWhatsapp: false, // Hanya Telepon Seluler Biasa
-    img: IMG.riceTerraces 
+  {
+    id: 3,
+    name: "Peyeum Ibu Haryati",
+    cat: "Peuyeum & Olahan Singkong",
+    price: "Rp 18.000/kg",
+    phone: "085780027631",
+    hasWhatsapp: false,
+    img: "images/produk/tape.jpg",
   },
-  { 
-    id: 4, 
-    name: "Tape Teh Oneng", 
-    cat: "Makanan & Minuman", 
-    price: "Rp 3.000/butir", 
-    phone: "6283168029224", 
+  {
+    id: 4,
+    name: "Tape Teh Oneng",
+    cat: "Peuyeum & Olahan Singkong",
+    price: "Rp 3.000/butir",
+    phone: "6283168029224",
     hasWhatsapp: true,
-    img: IMG.greenMountain 
+    img: "images/produk/tape.jpg",
   },
-  { 
-    id: 5, 
-    name: "Peyeum Haji Bajang", 
-    cat: "Kebutuhan Rumah Tangga", 
-    price: "Rp 20.000 – Rp 45.000", 
-    phone: "6283820675054", 
+  {
+    id: 5,
+    name: "Peyeum Haji Bajang",
+    cat: "Peuyeum & Olahan Singkong",
+    price: "Rp 20.000 – Rp 45.000",
+    phone: "6283820675054",
     hasWhatsapp: true,
-    img: IMG.mountainStairs 
+    img: "images/produk/tape.jpg",
   },
-  { 
-    id: 6, 
-    name: "Gaplek Ngabret", 
-    cat: "Makanan & Minuman", 
-    price: "Rp 15.000/bungkus", 
-    phone: "6283100607359", 
+  {
+    id: 6,
+    name: "Gaplek Ngabret",
+    cat: "Peuyeum & Olahan Singkong",
+    price: "Rp 3.700/kg",
+    phone: "6283100607359",
     hasWhatsapp: true,
-    img: IMG.greenPond 
+    img: IMG.greenPond
   },
-  { 
-    id: 7, 
-    name: "Tape Bapak Adi", 
-    cat: "Makanan & Minuman", 
-    price: "Rp 80.000/250ml", 
-    phone: "6283871288131", 
+  {
+    id: 7,
+    name: "Tape Bapak Adi",
+    cat: "Peuyeum & Olahan Singkong",
+    price: "Rp 80.000/250ml",
+    phone: "6283871288131",
     hasWhatsapp: true,
-    img: IMG.windingRoad 
+    img: IMG.windingRoad
   },
-  { 
-    id: 8, 
-    name: "Alat Jaya Pak Acuh", 
-    cat: "Makanan & Minuman", 
-    price: "Rp 80.000/250ml", 
-    phone: "083152675507", 
-    hasWhatsapp: false, // Hanya Telepon Seluler Biasa
-    img: IMG.windingRoad 
-  },
-    { 
-    id: 9, 
-    name: "Barqi", 
-    cat: "Makanan & Minuman", 
-    price: "Rp 80.000/250ml", 
-    phone: "085780027631", 
-    hasWhatsapp: false, // Hanya Telepon Seluler Biasa
-    img: IMG.windingRoad 
+  {
+    id: 8,
+    name: "Alat Jaya Pak Acuh",
+    cat: "Perkakas & Alat Kerja",
+    price: "Rp 80.000/unit",
+    phone: "083152675507",
+    hasWhatsapp: false,
+    img: IMG.windingRoad
   },
 ];
 
@@ -3148,7 +3145,7 @@ function UMKM() {
   return (
     <section
       id="umkm"
-      className="py-20 px-4"
+      className="py-12 md:py-20 px-3 sm:px-4"
       style={{ backgroundColor: "#F0EBE0" }}
     >
       <div className="max-w-6xl mx-auto">
@@ -3160,14 +3157,14 @@ function UMKM() {
           />
         </Reveal>
 
-        {/* Filter Buttons */}
+        {/* 📱 Filter Kategori: Scrollable di HP (bebas sumpek) */}
         <Reveal delay={0.05}>
-          <div className="flex flex-wrap justify-center gap-2 mb-8">
+          <div className="flex overflow-x-auto no-scrollbar justify-start md:justify-center gap-2 mb-6 pb-2 -mx-3 px-3 sm:mx-0 sm:px-0">
             {CATS.map((c) => (
               <button
                 key={c}
                 onClick={() => setFilter(c)}
-                className="px-4 py-2 rounded-full text-sm font-medium transition-all duration-200"
+                className="px-3.5 py-1.5 rounded-full text-xs md:text-sm font-medium whitespace-nowrap transition-all duration-200 flex-shrink-0"
                 style={{
                   backgroundColor: filter === c ? "#1F4D36" : "#fff",
                   color: filter === c ? "#FAF6EC" : "#232B24",
@@ -3180,28 +3177,28 @@ function UMKM() {
           </div>
         </Reveal>
 
-        {/* Product Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-5">
+        {/* 📱 Product Grid: Gap disesuaikan, responsif dari HP sampai Laptop */}
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
           {filtered.map((p, i) => {
-            // Message Otomatis WhatsApp
             const waDirectMsg = encodeURIComponent(
               `Halo, saya ingin memesan produk ${p.name}:\n*Harga:* ${p.price}\n\nApakah stok masih tersedia?`
             );
             const waDirectUrl = `https://wa.me/${p.phone}?text=${waDirectMsg}`;
 
             return (
-              <Reveal key={p.id} delay={i * 0.04}>
+              <Reveal key={p.id} delay={i * 0.03}>
                 <div
-                  className="rounded-2xl overflow-hidden group transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between"
+                  className="rounded-xl sm:rounded-2xl overflow-hidden group transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between h-full"
                   style={{
                     backgroundColor: "#fff",
-                    boxShadow: "0 4px 20px rgba(31,77,54,0.08)",
-                    border: "1px solid rgba(31,77,54,0.06)",
+                    boxShadow: "0 2px 12px rgba(31,77,54,0.06)",
+                    border: "1px solid rgba(31,77,54,0.08)",
                   }}
                 >
                   <div>
+                    {/* Aspect ratio dinamis agar gambar fleksibel di semua layar HP */}
                     <div
-                      className="relative h-40 overflow-hidden"
+                      className="relative h-28 sm:h-36 md:h-40 overflow-hidden"
                       style={{ backgroundColor: "#9dc4a8" }}
                     >
                       <img
@@ -3210,9 +3207,9 @@ function UMKM() {
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                       <div
-                        className="absolute top-2 right-2 px-2.5 py-0.5 rounded-full text-xs font-medium"
+                        className="absolute top-2 right-2 px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-medium max-w-[85%] truncate"
                         style={{
-                          backgroundColor: "rgba(31,77,54,0.88)",
+                          backgroundColor: "rgba(31,77,54,0.9)",
                           color: "#FAF6EC",
                         }}
                       >
@@ -3220,15 +3217,15 @@ function UMKM() {
                       </div>
                     </div>
 
-                    <div className="p-4 pb-2">
+                    <div className="p-2.5 sm:p-4 pb-1">
                       <h4
-                        className="font-bold mb-1 text-sm"
+                        className="font-bold mb-1 text-xs sm:text-sm line-clamp-2 leading-tight"
                         style={{ color: "#1F4D36" }}
                       >
                         {p.name}
                       </h4>
                       <p
-                        className="text-sm mb-3 font-semibold"
+                        className="text-xs sm:text-sm font-semibold"
                         style={{
                           color: "#B5652E",
                           fontFamily: "'Fraunces', serif",
@@ -3239,26 +3236,27 @@ function UMKM() {
                     </div>
                   </div>
 
-                  {/* 💡 Tombol Kontak Sederhana: WA atau Telepon Biasa */}
-                  <div className="p-4 pt-0">
+                  {/* 📱 Tombol Kontak HP-friendly */}
+                  <div className="p-2.5 sm:p-4 pt-1 sm:pt-0">
                     {p.hasWhatsapp ? (
                       <a
                         href={waDirectUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-medium transition-all hover:opacity-90 active:scale-95"
+                        className="w-full flex items-center justify-center gap-1.5 py-2 sm:py-2.5 rounded-lg sm:rounded-xl text-xs sm:text-sm font-medium transition-all hover:opacity-90 active:scale-95"
                         style={{ backgroundColor: "#25D366", color: "#fff" }}
                       >
-                        <MessageCircle size={14} />
-                        Pesan via WhatsApp
+                        <MessageCircle size={14} className="flex-shrink-0" />
+                        <span className="truncate">Pesan WA</span>
                       </a>
                     ) : (
                       <a
                         href={`tel:${p.phone}`}
-                        className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-medium transition-all hover:opacity-90 active:scale-95"
+                        className="w-full flex items-center justify-center gap-1.5 py-2 sm:py-2.5 rounded-lg sm:rounded-xl text-xs sm:text-sm font-medium transition-all hover:opacity-90 active:scale-95"
                         style={{ backgroundColor: "#1F4D36", color: "#fff" }}
                       >
-                        📞 Telepon Penjual
+                        <span className="text-xs">📞</span>
+                        <span className="truncate">Telepon</span>
                       </a>
                     )}
                   </div>

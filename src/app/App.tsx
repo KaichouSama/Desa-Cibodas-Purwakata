@@ -2386,9 +2386,9 @@ export function ProfilTimKKN() {
   // 1. Tambahkan state ini di dalam fungsi komponen (misal: function App() { ... })
   const [activeMediaType, setActiveMediaType] = useState<"photo" | "video">("photo");
 
-  // 2. Deklarasikan konstanta URL video (atau di luar komponen)
-  const AFTER_MOVIE_URL = "/videos/am.mp4"; // Ganti dengan path video Anda
-
+// Link Youtube Embed dengan autoplay
+  const AFTER_MOVIE_YOUTUBE_URL = "https://www.youtube.com/embed/w3-KvrbuTLA?autoplay=1";
+  
   // GANTI LINK FOTO DI BAWAH INI DENGAN FOTO BARENG-BAREG KAMU
   const FOTO_BERSAMA_URL = "/images/tim/tim.jpeg";
 
@@ -2449,21 +2449,18 @@ export function ProfilTimKKN() {
                 </>
               )}
 
-              {/* ─── MODE 2: VIDEO AFTER MOVIE ─── */}
-              {activeMediaType === "video" && (
-                <div className="relative z-10 w-full h-full flex items-center justify-center bg-black">
-                  <video
-                    src={AFTER_MOVIE_URL}
-                    controls
-                    autoPlay
-                    playsInline
-                    className="w-full h-full object-contain max-h-full"
-                    poster={FOTO_BERSAMA_URL}
-                  >
-                    Browser Anda tidak mendukung pemutar video.
-                  </video>
-                </div>
-              )}
+{/* TAMPILAN 2: VIDEO AFTER MOVIE (YOUTUBE EMBED) */}
+{activeMediaType === "video" && (
+  <div className="relative z-10 w-full h-full flex items-center justify-center bg-black">
+    <iframe
+      src={AFTER_MOVIE_YOUTUBE_URL}
+      title="After Movie KKN Desa Cibodas"
+      className="w-full h-full border-0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowFullScreen
+    />
+  </div>
+)}
 
               {/* ─── HEADER BAR DENGAN JUSTIFY-BETWEEN (Mencegah Tabrakan) ─── */}
               <div className="absolute top-2.5 inset-x-2.5 sm:top-4 sm:inset-x-4 z-30 flex items-center justify-between gap-2 pointer-events-none">

@@ -3052,17 +3052,92 @@ function WisataPotensi() {
   );
 }
 
-// ─── UMKM ─────────────────────────────────────────────────────────────────────
+// ─── UMKM & BUMDes ────────────────────────────────────────────────────────────
 
 const CATS = ["Semua", "Kebutuhan Rumah Tangga", "Peternakan", "Makanan & Minuman", "Kerajinan Lokal"];
 
 const PRODUCTS = [
-  { id: 1, name: "Anyaman Bambu", cat: "Kerajinan Lokal", price: "Rp 25.000 – Rp 150.000", img: IMG.communityWomen },
-  { id: 2, name: "Beras Organik Cibodas", cat: "Makanan & Minuman", price: "Rp 18.000/kg", img: IMG.riceTerraces },
-  { id: 3, name: "Telur Ayam Kampung", cat: "Peternakan", price: "Rp 3.000/butir", img: IMG.greenMountain },
-  { id: 4, name: "Sapu Ijuk", cat: "Kebutuhan Rumah Tangga", price: "Rp 20.000 – Rp 45.000", img: IMG.mountainStairs },
-  { id: 5, name: "Keripik Singkong", cat: "Makanan & Minuman", price: "Rp 15.000/bungkus", img: IMG.greenPond },
-  { id: 6, name: "Madu Hutan Cibodas", cat: "Makanan & Minuman", price: "Rp 80.000/250ml", img: IMG.windingRoad },
+  { 
+    id: 1, 
+    name: "Telur Ayam Segar BUMDes", 
+    cat: "Peternakan", 
+    price: "Rp 25.000/kg", 
+    phone: "6283816162737", // Nomor Pengelola Telur Ayam BUMDes
+    hasWhatsapp: true,
+    img: IMG.greenMountain 
+  },
+  { 
+    id: 2, 
+    name: "Keripik Simanalagi", 
+    cat: "Kerajinan Lokal", 
+    price: "Rp 25.000 – Rp 150.000", 
+    phone: "6285211150500", 
+    hasWhatsapp: true,
+    img: IMG.communityWomen 
+  },
+  { 
+    id: 3, 
+    name: "Peyeum Ibu Haryati", 
+    cat: "Makanan & Minuman", 
+    price: "Rp 18.000/kg", 
+    phone: "085780027631", 
+    hasWhatsapp: false, // Hanya Telepon Seluler Biasa
+    img: IMG.riceTerraces 
+  },
+  { 
+    id: 4, 
+    name: "Tape Teh Oneng", 
+    cat: "Makanan & Minuman", 
+    price: "Rp 3.000/butir", 
+    phone: "6283168029224", 
+    hasWhatsapp: true,
+    img: IMG.greenMountain 
+  },
+  { 
+    id: 5, 
+    name: "Peyeum Haji Bajang", 
+    cat: "Kebutuhan Rumah Tangga", 
+    price: "Rp 20.000 – Rp 45.000", 
+    phone: "6283820675054", 
+    hasWhatsapp: true,
+    img: IMG.mountainStairs 
+  },
+  { 
+    id: 6, 
+    name: "Gaplek Ngabret", 
+    cat: "Makanan & Minuman", 
+    price: "Rp 15.000/bungkus", 
+    phone: "6283100607359", 
+    hasWhatsapp: true,
+    img: IMG.greenPond 
+  },
+  { 
+    id: 7, 
+    name: "Tape Bapak Adi", 
+    cat: "Makanan & Minuman", 
+    price: "Rp 80.000/250ml", 
+    phone: "6283871288131", 
+    hasWhatsapp: true,
+    img: IMG.windingRoad 
+  },
+  { 
+    id: 8, 
+    name: "Alat Jaya Pak Acuh", 
+    cat: "Makanan & Minuman", 
+    price: "Rp 80.000/250ml", 
+    phone: "083152675507", 
+    hasWhatsapp: false, // Hanya Telepon Seluler Biasa
+    img: IMG.windingRoad 
+  },
+    { 
+    id: 9, 
+    name: "Barqi", 
+    cat: "Makanan & Minuman", 
+    price: "Rp 80.000/250ml", 
+    phone: "085780027631", 
+    hasWhatsapp: false, // Hanya Telepon Seluler Biasa
+    img: IMG.windingRoad 
+  },
 ];
 
 function UMKM() {
@@ -3079,12 +3154,13 @@ function UMKM() {
       <div className="max-w-6xl mx-auto">
         <Reveal>
           <SectionTitle
-            badge="UMKM & Produk Lokal"
+            badge="UMKM & Usaha Desa"
             title="Produk Unggulan Desa Cibodas"
-            subtitle="Dukung UMKM lokal dan produk asli Desa Cibodas yang dikembangkan bersama BUMDes."
+            subtitle="Dukung usaha lokal warga dan produk BUMDes Desa Cibodas."
           />
         </Reveal>
 
+        {/* Filter Buttons */}
         <Reveal delay={0.05}>
           <div className="flex flex-wrap justify-center gap-2 mb-8">
             {CATS.map((c) => (
@@ -3104,105 +3180,93 @@ function UMKM() {
           </div>
         </Reveal>
 
+        {/* Product Grid */}
         <div className="grid grid-cols-2 md:grid-cols-3 gap-5">
-          {filtered.map((p, i) => (
-            <Reveal key={p.id} delay={i * 0.04}>
-              <div
-                className="rounded-2xl overflow-hidden group transition-all duration-300 hover:-translate-y-1.5"
-                style={{
-                  backgroundColor: "#fff",
-                  boxShadow: "0 4px 20px rgba(31,77,54,0.08)",
-                  border: "1px solid rgba(31,77,54,0.06)",
-                }}
-              >
+          {filtered.map((p, i) => {
+            // Message Otomatis WhatsApp
+            const waDirectMsg = encodeURIComponent(
+              `Halo, saya ingin memesan produk ${p.name}:\n*Harga:* ${p.price}\n\nApakah stok masih tersedia?`
+            );
+            const waDirectUrl = `https://wa.me/${p.phone}?text=${waDirectMsg}`;
+
+            return (
+              <Reveal key={p.id} delay={i * 0.04}>
                 <div
-                  className="relative h-40 overflow-hidden"
-                  style={{ backgroundColor: "#9dc4a8" }}
+                  className="rounded-2xl overflow-hidden group transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between"
+                  style={{
+                    backgroundColor: "#fff",
+                    boxShadow: "0 4px 20px rgba(31,77,54,0.08)",
+                    border: "1px solid rgba(31,77,54,0.06)",
+                  }}
                 >
-                  <img
-                    src={p.img}
-                    alt={`Produk UMKM Desa Cibodas: ${p.name}`}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div
-                    className="absolute top-2 right-2 px-2.5 py-0.5 rounded-full text-xs font-medium"
-                    style={{
-                      backgroundColor: "rgba(31,77,54,0.88)",
-                      color: "#FAF6EC",
-                    }}
-                  >
-                    {p.cat}
+                  <div>
+                    <div
+                      className="relative h-40 overflow-hidden"
+                      style={{ backgroundColor: "#9dc4a8" }}
+                    >
+                      <img
+                        src={p.img}
+                        alt={`Produk: ${p.name}`}
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <div
+                        className="absolute top-2 right-2 px-2.5 py-0.5 rounded-full text-xs font-medium"
+                        style={{
+                          backgroundColor: "rgba(31,77,54,0.88)",
+                          color: "#FAF6EC",
+                        }}
+                      >
+                        {p.cat}
+                      </div>
+                    </div>
+
+                    <div className="p-4 pb-2">
+                      <h4
+                        className="font-bold mb-1 text-sm"
+                        style={{ color: "#1F4D36" }}
+                      >
+                        {p.name}
+                      </h4>
+                      <p
+                        className="text-sm mb-3 font-semibold"
+                        style={{
+                          color: "#B5652E",
+                          fontFamily: "'Fraunces', serif",
+                        }}
+                      >
+                        {p.price}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* 💡 Tombol Kontak Sederhana: WA atau Telepon Biasa */}
+                  <div className="p-4 pt-0">
+                    {p.hasWhatsapp ? (
+                      <a
+                        href={waDirectUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-medium transition-all hover:opacity-90 active:scale-95"
+                        style={{ backgroundColor: "#25D366", color: "#fff" }}
+                      >
+                        <MessageCircle size={14} />
+                        Pesan via WhatsApp
+                      </a>
+                    ) : (
+                      <a
+                        href={`tel:${p.phone}`}
+                        className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-medium transition-all hover:opacity-90 active:scale-95"
+                        style={{ backgroundColor: "#1F4D36", color: "#fff" }}
+                      >
+                        📞 Telepon Penjual
+                      </a>
+                    )}
                   </div>
                 </div>
-                <div className="p-4">
-                  <h4
-                    className="font-bold mb-1 text-sm"
-                    style={{ color: "#1F4D36" }}
-                  >
-                    {p.name}
-                  </h4>
-                  <p
-                    className="text-sm mb-3 font-semibold"
-                    style={{
-                      color: "#B5652E",
-                      fontFamily: "'Fraunces', serif",
-                    }}
-                  >
-                    {p.price}
-                  </p>
-                  <a
-                    href="https://wa.me/6281234567890"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-medium transition-all hover:opacity-90 active:scale-95"
-                    style={{ backgroundColor: "#25D366", color: "#fff" }}
-                  >
-                    <MessageCircle size={14} />
-                    Pesan via WhatsApp
-                  </a>
-                </div>
-              </div>
-            </Reveal>
-          ))}
+              </Reveal>
+            );
+          })}
         </div>
-
-        <Reveal delay={0.1}>
-          <div
-            className="mt-10 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center gap-5"
-            style={{ backgroundColor: "#1F4D36" }}
-          >
-            <div className="flex-1">
-              <h3
-                className="text-xl font-bold mb-2"
-                style={{
-                  fontFamily: "'Fraunces', serif",
-                  color: "#FAF6EC",
-                }}
-              >
-                BUMDes Desa Cibodas
-              </h3>
-              <p
-                className="text-sm leading-relaxed"
-                style={{ color: "rgba(250,246,236,0.72)" }}
-              >
-                Badan Usaha Milik Desa (BUMDes) Cibodas hadir sebagai motor
-                penggerak ekonomi desa, memfasilitasi warga dalam memasarkan
-                produk dan mengembangkan usaha lokal secara berkelanjutan.
-              </p>
-            </div>
-            <button
-              onClick={() =>
-                document
-                  .querySelector("#kontak")
-                  ?.scrollIntoView({ behavior: "smooth" })
-              }
-              className="px-6 py-3 rounded-xl font-semibold text-sm whitespace-nowrap transition-all hover:scale-105 active:scale-95 flex-shrink-0"
-              style={{ backgroundColor: "#E8AA3D", color: "#1F4D36" }}
-            >
-              Hubungi BUMDes →
-            </button>
-          </div>
-        </Reveal>
       </div>
     </section>
   );

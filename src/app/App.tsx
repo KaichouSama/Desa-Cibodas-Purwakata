@@ -32,6 +32,8 @@ import {
   ExternalLink,
   Sparkles,
   User,
+  Play,
+  Image as ImageIcon,
 } from "lucide-react";
 
 import { MapContainer, TileLayer, Marker, Popup, GeoJSON, LayersControl, ZoomControl, useMap } from 'react-leaflet';
@@ -2381,6 +2383,11 @@ const AVATAR_PALETTES = [
 export function ProfilTimKKN() {
   const [active, setActive] = useState<KKNMember | null>(null);
   const [selectedFilter, setSelectedFilter] = useState<string>("Semua");
+  // 1. Tambahkan state ini di dalam fungsi komponen (misal: function App() { ... })
+  const [activeMediaType, setActiveMediaType] = useState<"photo" | "video">("photo");
+
+  // 2. Deklarasikan konstanta URL video (atau di luar komponen)
+  const AFTER_MOVIE_URL = "/videos/am.mp4"; // Ganti dengan path video Anda
 
   // GANTI LINK FOTO DI BAWAH INI DENGAN FOTO BARENG-BAREG KAMU
   const FOTO_BERSAMA_URL = "/images/tim/tim.jpeg";
@@ -2412,70 +2419,120 @@ export function ProfilTimKKN() {
           />
         </Reveal>
 
-        {/* ─── BANNER FOTO BERSAMA (FOTBAR) TIM ─── */}
+        {/* ─── BANNER FOTO BERSAMA & AFTER MOVIE TIM ─── */}
         <Reveal delay={0.05}>
-          <div className="mb-14 relative group">
+          <div className="mb-10 sm:mb-14 relative group">
             <div
-              className="relative w-full h-[300px] sm:h-[420px] md:h-[520px] rounded-3xl overflow-hidden shadow-2xl border-4 flex items-center justify-center bg-black/90"
+              className="relative w-full aspect-[4/5] sm:aspect-auto sm:h-[420px] md:h-[520px] rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border-2 sm:border-4 flex items-center justify-center bg-black/95 transition-all duration-300"
               style={{ borderColor: "#FAF6EC" }}
             >
-              {/* 1. Background Blur (Mengisi Ruang Kosong Secara Elegan) */}
-              <img
-                src={FOTO_BERSAMA_URL}
-                alt=""
-                aria-hidden="true"
-                className="absolute inset-0 w-full h-full object-cover blur-2xl opacity-40 scale-110 select-none pointer-events-none"
-              />
+              {/* ─── MODE 1: FOTO BERSAMA ─── */}
+              {activeMediaType === "photo" && (
+                <>
+                  {/* Background Blur */}
+                  <img
+                    src={FOTO_BERSAMA_URL}
+                    alt=""
+                    aria-hidden="true"
+                    className="absolute inset-0 w-full h-full object-cover blur-2xl opacity-40 scale-110 select-none pointer-events-none"
+                  />
 
-              {/* 2. Foto Utama Full / Penuh (Tidak Terpotong) */}
-              <img
-                src={FOTO_BERSAMA_URL}
-                alt="Foto Bersama Tim KKN Desa Cibodas"
-                className="relative z-10 max-w-full max-h-full object-contain group-hover:scale-[1.02] transition-transform duration-500 ease-out"
-              />
+                  {/* Foto Utama */}
+                  <img
+                    src={FOTO_BERSAMA_URL}
+                    alt="Foto Bersama Tim KKN Desa Cibodas"
+                    className="relative z-10 max-w-full max-h-full object-contain group-hover:scale-[1.01] transition-transform duration-500 ease-out"
+                  />
 
-              {/* 3. Gradient Overlay untuk keterbacaan Teks */}
-              <div className="absolute inset-0 z-20 bg-gradient-to-t from-black/85 via-transparent to-black/30 pointer-events-none" />
+                  {/* Gradient Overlay */}
+                  <div className="absolute inset-0 z-20 bg-gradient-to-t from-black/95 via-black/20 to-black/60 pointer-events-none" />
+                </>
+              )}
 
-              {/* 4. Badge Tag (Atas) */}
-              <div className="absolute top-3 left-3 sm:top-5 sm:left-5 z-30 flex gap-2">
-                <span
-                  className="inline-flex items-center gap-1.5 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold backdrop-blur-md shadow-md"
-                  style={{ backgroundColor: "rgba(250, 246, 236, 0.92)", color: "#1F4D36" }}
-                >
-                  <Users size={14} /> Keakraban KKN
-                </span>
-                <span
-                  className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold backdrop-blur-md shadow-md text-white"
-                  style={{ backgroundColor: "rgba(31, 77, 54, 0.8)" }}
-                >
-                  <MapPin size={14} /> Desa Cibodas
-                </span>
-              </div>
+              {/* ─── MODE 2: VIDEO AFTER MOVIE ─── */}
+              {activeMediaType === "video" && (
+                <div className="relative z-10 w-full h-full flex items-center justify-center bg-black">
+                  <video
+                    src={AFTER_MOVIE_URL}
+                    controls
+                    autoPlay
+                    playsInline
+                    className="w-full h-full object-contain max-h-full"
+                    poster={FOTO_BERSAMA_URL}
+                  >
+                    Browser Anda tidak mendukung pemutar video.
+                  </video>
+                </div>
+              )}
 
-              {/* 5. Caption & Stat Badges (Bawah) */}
-              <div className="absolute bottom-0 inset-x-0 p-4 sm:p-6 md:p-8 z-30 text-white flex flex-col md:flex-row md:items-end justify-between gap-3 md:gap-4 pointer-events-none">
-                <div className="max-w-xl">
-                  <p className="text-[11px] sm:text-xs font-semibold text-[#E2D8C3] uppercase tracking-widest mb-0.5 sm:mb-1 flex items-center gap-1.5">
-                    <Heart size={13} className="text-rose-400 fill-rose-400" /> Satu Pengabdian, Seribu Kenangan
-                  </p>
-                  <h3 className="text-lg sm:text-2xl md:text-3xl font-bold leading-tight drop-shadow-md" style={{ fontFamily: "'Fraunces', serif" }}>
-                    Kebersamaan Tim KKN Desa Cibodas
-                  </h3>
+              {/* ─── HEADER BAR DENGAN JUSTIFY-BETWEEN (Mencegah Tabrakan) ─── */}
+              <div className="absolute top-2.5 inset-x-2.5 sm:top-4 sm:inset-x-4 z-30 flex items-center justify-between gap-2 pointer-events-none">
+                {/* Badge Tag Kiri (Sembunyi di HP kecil 320px agar tombol kanan tidak ketutup) */}
+                <div className="flex items-center gap-1.5">
+                  <span
+                    className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-semibold backdrop-blur-md shadow-md"
+                    style={{ backgroundColor: "rgba(250, 246, 236, 0.92)", color: "#1F4D36" }}
+                  >
+                    <Users size={12} /> Keakraban KKN
+                  </span>
+                  <span
+                    className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold backdrop-blur-md shadow-md text-white"
+                    style={{ backgroundColor: "rgba(31, 77, 54, 0.8)" }}
+                  >
+                    <MapPin size={13} /> Desa Cibodas
+                  </span>
                 </div>
 
-                {/* Stat Badges */}
-                <div className="flex items-center gap-2.5 shrink-0 self-start md:self-auto">
-                  <div className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl sm:rounded-2xl bg-black/40 backdrop-blur-md border border-white/20 text-center">
-                    <p className="text-sm sm:text-lg font-bold leading-none">13</p>
-                    <p className="text-[9px] sm:text-[10px] text-gray-200 mt-0.5 sm:mt-1 uppercase tracking-wider">Anggota</p>
-                  </div>
-                  <div className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-xl sm:rounded-2xl bg-black/40 backdrop-blur-md border border-white/20 text-center">
-                    <p className="text-sm sm:text-lg font-bold leading-none">5</p>
-                    <p className="text-[9px] sm:text-[10px] text-gray-200 mt-0.5 sm:mt-1 uppercase tracking-wider">Divisi</p>
-                  </div>
+                {/* Toggle Media Switcher Kanan (Diprioritaskan di HP) */}
+                <div className="ml-auto pointer-events-auto flex items-center p-0.5 sm:p-1 rounded-full bg-black/75 backdrop-blur-md border border-white/20 shadow-lg">
+                  <button
+                    onClick={() => setActiveMediaType("photo")}
+                    className={`flex items-center gap-1 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-semibold transition-all duration-300 ${activeMediaType === "photo"
+                        ? "bg-[#FAF6EC] text-[#1F4D36] shadow-sm"
+                        : "text-gray-300 hover:text-white"
+                      }`}
+                  >
+                    <ImageIcon size={12} className="sm:w-3.5 sm:h-3.5" />
+                    <span>Foto</span>
+                  </button>
+                  <button
+                    onClick={() => setActiveMediaType("video")}
+                    className={`flex items-center gap-1 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-semibold transition-all duration-300 ${activeMediaType === "video"
+                        ? "bg-[#B5652E] text-white shadow-sm"
+                        : "text-gray-300 hover:text-white"
+                      }`}
+                  >
+                    <Play size={12} className="sm:w-3.5 sm:h-3.5 fill-current" />
+                    <span>After Movie</span>
+                  </button>
                 </div>
               </div>
+
+              {/* ─── CAPTION & STATS (Bawah - Mode Foto Only) ─── */}
+              {activeMediaType === "photo" && (
+                <div className="absolute bottom-0 inset-x-0 p-3 sm:p-6 md:p-8 z-30 text-white flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 sm:gap-4 pointer-events-none">
+                  <div className="max-w-xl">
+                    <p className="text-[9px] sm:text-xs font-semibold text-[#E2D8C3] uppercase tracking-wider mb-0.5 flex items-center gap-1">
+                      <Heart size={11} className="text-rose-400 fill-rose-400 shrink-0" /> Satu Pengabdian, Seribu Kenangan
+                    </p>
+                    <h3 className="text-sm sm:text-2xl md:text-3xl font-bold leading-tight drop-shadow-md" style={{ fontFamily: "'Fraunces', serif" }}>
+                      Kebersamaan Tim KKN Desa Cibodas
+                    </h3>
+                  </div>
+
+                  {/* Stat Badges */}
+                  <div className="flex items-center gap-2 shrink-0 self-start sm:self-auto">
+                    <div className="px-2 py-1 sm:px-4 sm:py-2 rounded-lg sm:rounded-2xl bg-black/60 backdrop-blur-md border border-white/20 text-center">
+                      <p className="text-xs sm:text-lg font-bold leading-none">13</p>
+                      <p className="text-[8px] sm:text-[10px] text-gray-200 mt-0.5 uppercase tracking-wider">Anggota</p>
+                    </div>
+                    <div className="px-2 py-1 sm:px-4 sm:py-2 rounded-lg sm:rounded-2xl bg-black/60 backdrop-blur-md border border-white/20 text-center">
+                      <p className="text-xs sm:text-lg font-bold leading-none">5</p>
+                      <p className="text-[8px] sm:text-[10px] text-gray-200 mt-0.5 uppercase tracking-wider">Divisi</p>
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </Reveal>
@@ -3157,11 +3214,13 @@ function UMKM() {
 // ─── BERITA ───────────────────────────────────────────────────────────────────
 
 const TAG_COLOR: Record<string, string> = {
-  Pendidikan: "#cf0b0b",
-  Sosial: "#0d88e6",
-  UMKM: "#d58b0c",
-  Kesehatan: "#054707",
-  Infrastruktur: "#06120b",
+  Kebersihan: "#10B981",
+  Edukasi: "#059669",
+  Pendidikan: "#3B82F6",
+  Hiburan: "#8B5CF6",
+  Olahraga: "#EF4444",
+  Musyawarah: "#6B7280",
+  UMKM: "#F59E0B",
 };
 
 const NEWS = [
@@ -3169,7 +3228,7 @@ const NEWS = [
     id: 1,
     title: "Gotong Royong Bersih Lingkungan Bersama Warga dan Perangkat Desa",
     date: "2 Juli 2026",
-    tag: "Sosial",
+    tag: "Kebersihan",
     excerpt:
       "Mahasiswa Kuliah Kerja Nyata (KKN) UNSIKA bersama warga Desa Cibodas melaksanakan kegiatan gotong royong membersihkan sampah di lingkungan setiap RW sebagai bentuk kepedulian terhadap kebersihan dan kenyamanan lingkungan desa. Kegiatan ini dilakukan secara bersama-sama dengan melibatkan masyarakat di setiap RW untuk membersihkan berbagai area lingkungan dari sampah serta menjaga kondisi lingkungan agar tetap bersih dan tertata. Semangat gotong royong dan partisipasi warga terlihat dalam pelaksanaan kegiatan tersebut. Melalui kegiatan ini, mahasiswa KKN UNSIKA bersama masyarakat Desa Cibodas berupaya mendorong kesadaran akan pentingnya menjaga kebersihan lingkungan serta memperkuat budaya gotong royong dalam menciptakan lingkungan desa yang bersih, sehat, dan nyaman.",
     img: "/images/berita/gotong_royong.jpeg",
@@ -3178,7 +3237,7 @@ const NEWS = [
     id: 2,
     title: "Sosialisasi Sampah",
     date: "15 Juli 2026",
-    tag: "Sosial",
+    tag: "Edukasi",
     excerpt:
       "Sebagai bagian dari upaya mendukung peningkatan kualitas pengelolaan lingkungan di Desa Cibodas, mahasiswa KKN UNSIKA melaksanakan kegiatan sosialisasi mengenai pengelolaan sampah dengan menghadirkan pemateri dari Dinas Lingkungan Hidup. Kegiatan ini dihadiri oleh seluruh aparatur Desa Cibodas serta warga Desa Cibodas.Kegiatan ini menjadi wadah edukasi dan berbagi pengetahuan mengenai penerapan pengelolaan sampah yang lebih efektif, mulai dari pemilahan hingga pengelolaan sampah secara berkelanjutan. Melalui kegiatan ini, diharapkan dapat meningkatkan pemahaman dan partisipasi seluruh elemen masyarakat dalam mendukung terciptanya sistem pengelolaan lingkungan yang lebih baik, berkelanjutan, dan selaras dengan potensi Desa Cibodas.",
     img: "/images/berita/sosialisasi_sampah.jpeg",
@@ -3197,7 +3256,7 @@ const NEWS = [
     id: 4,
     title: "Nonton Bareng",
     date: "5 Juli 2026",
-    tag: "Sosial",
+    tag: "Hiburan",
     excerpt:
       "Mahasiswa Kuliah Kerja Nyata (KKN) UNSIKA mengadakan kegiatan nonton bareng bersama warga Desa Cibodas sebagai salah satu upaya untuk mempererat tali silaturahmi dan membangun kebersamaan dengan masyarakat. Kegiatan ini berlangsung dalam suasana yang hangat, santai, dan penuh antusiasme. Melalui kegiatan nonton bareng, mahasiswa KKN UNSIKA bersama warga dapat menikmati waktu bersama sekaligus menciptakan ruang interaksi yang lebih dekat antara mahasiswa dan masyarakat Desa Cibodas. Kegiatan ini diharapkan dapat memperkuat hubungan kekeluargaan serta meningkatkan rasa kebersamaan selama pelaksanaan program KKN di Desa Cibodas. Kegiatan tersebut diikuti dengan antusias oleh warga Desa Cibodas dan menjadi salah satu momen kebersamaan yang menyenangkan antara mahasiswa KKN UNSIKA dan masyarakat.",
     img: "/images/berita/nobar.jpeg",
@@ -3206,7 +3265,7 @@ const NEWS = [
     id: 5,
     title: "Senam",
     date: "5 Juli 2026",
-    tag: "Kesehatan",
+    tag: "Olahraga",
     excerpt:
       "Mahasiswa Kuliah Kerja Nyata (KKN) UNSIKA bersama warga Desa Cibodas melaksanakan kegiatan senam bersama sebagai salah satu upaya untuk meningkatkan kebugaran sekaligus mempererat tali silaturahmi dengan masyarakat. Kegiatan senam berlangsung dalam suasana yang penuh semangat dan antusiasme. Melalui kegiatan ini, mahasiswa KKN UNSIKA dan warga dapat berolahraga bersama serta menciptakan interaksi yang lebih dekat dan menyenangkan. Selain mendukung pola hidup sehat dan aktif, kegiatan senam bersama ini juga menjadi sarana untuk memperkuat kebersamaan dan hubungan kekeluargaan antara mahasiswa KKN UNSIKA dengan masyarakat Desa Cibodas.",
     img: "/images/berita/senam.jpeg",
@@ -3214,8 +3273,8 @@ const NEWS = [
   {
     id: 6,
     title: "Minggon",
-    date: "",
-    tag: "Sosial",
+    date: "20 Juli 2026",
+    tag: "Musyawarah",
     excerpt:
       "Rapat Minggon Desa Cibodas adalah wadah komunikasi dan evaluasi berkala yang melibatkan Pemerintah Desa Cibodas beserta seluruh elemen kelembagaan desa, termasuk unsur Babinsa, Bhabinkamtibmas, serta para Ketua RT dan RW. Melalui kegiatan ini, Pemerintah Desa Cibodas meninjau ketercapaian program kerja, mengevaluasi efektivitas pelayanan warga, serta mengidentifikasi isu-isu sosial, keamanan, dan kebersihan lingkungan yang berkembang di masyarakat. Rapat ini menjadi sarana krusial untuk memastikan setiap kebijakan desa berjalan transparan, terarah, dan menjawab kebutuhan warga Desa Cibodas.",
     img: "/images/berita/minggon.jpeg",
@@ -3224,7 +3283,7 @@ const NEWS = [
     id: 7,
     title: "Ngosrek",
     date: "Setiap hari selasa dan jumat",
-    tag: "Sosial",
+    tag: "Kebersihan",
     excerpt:
       "Program Ngosrek Desa Cibodas merupakan kegiatan gotong royong kebersihan lingkungan yang dilaksanakan secara rutin setiap hari Selasa dan Jumat. Kegiatan ini melibatkan jajaran Pemerintah Desa Cibodas, lembaga kemasyarakatan, serta seluruh warga di lingkungan RT dan RW. Berfokus pada pembersihan saluran air, jalan lingkungan, dan fasilitas umum, aksi Ngosrek bertujuan untuk menciptakan lingkungan desa yang bersih, sehat, serta asri. Selain untuk mencegah timbulnya sarang penyakit dan genangan air, kegiatan berkala ini juga menjadi sarana efektif dalam membudayakan kembali semangat gotong royong serta mempererat tali silaturahmi antarwarga Desa Cibodas.",
     img: "/images/berita/ngosrek.jpeg",

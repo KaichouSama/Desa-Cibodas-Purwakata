@@ -3055,10 +3055,10 @@ function WisataPotensi() {
 // ─── UMKM & BUMDes ────────────────────────────────────────────────────────────
 
 const CATS = [
-  "Semua", 
-  "Peuyeum & Olahan Singkong", 
-  "Camilan & Keripik", 
-  "Hasil Peternakan", 
+  "Semua",
+  "Peuyeum & Olahan Singkong",
+  "Camilan & Keripik",
+  "Hasil Peternakan",
   "Perkakas & Alat Kerja"
 ];
 
@@ -4100,25 +4100,17 @@ function KontakFooter() {
             <div className="md:col-span-2">
               <div className="flex items-center gap-3 mb-4">
                 <div
-                  className="w-10 h-10 rounded-xl flex items-center justify-center"
+                  className="w-10 h-10 rounded-xl flex items-center justify-center overflow-hidden"
                   style={{
                     background:
                       "linear-gradient(135deg, #1F4D36 0%, #3E7A56 100%)",
                   }}
                 >
-                  <svg
-                    viewBox="0 0 32 32"
-                    className="w-5 h-5"
-                    fill="none"
-                    stroke="#FAF6EC"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M16 4 L6 18 H26 Z" />
-                    <path d="M10 18 L6 26 H26 L22 18" />
-                    <ellipse cx="16" cy="11" rx="2.5" ry="1.5" fill="#E8AA3D" stroke="none" />
-                  </svg>
+                  <img
+                    src="/images/logo/logo1.png"
+                    alt="Logo Desa Cibodas"
+                    className="w-full h-full object-contain p-1.5"
+                  />
                 </div>
                 <div>
                   <div

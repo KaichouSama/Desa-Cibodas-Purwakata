@@ -3984,10 +3984,10 @@ function KontakFooter() {
                     //   Icon: Phone,
                     //   text: "+62 [Nomor Telepon Kantor Desa]",
                     // },
-                    {
-                      Icon: Mail,
-                      text: "desacibodas@purwakartakab.go.id",
-                    },
+                    // {
+                    //   Icon: Mail,
+                    //   text: "desacibodas@purwakartakab.go.id",
+                    // },
                     // {
                     //   Icon: MessageCircle,
                     //   text: "WhatsApp: +62 [Nomor WA Desa]",
@@ -4187,12 +4187,6 @@ function KontakFooter() {
                 style={{ color: "rgba(250,246,236,0.38)" }}
               >
                 Jawa Barat 41167
-              </p>
-              <p
-                className="text-sm"
-                style={{ color: "rgba(250,246,236,0.38)" }}
-              >
-                desacibodas@purwakartakab.go.id
               </p>
             </div>
           </div>
